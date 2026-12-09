@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelatino — Prueba por US$1</title>
+<meta name="description" content="Prueba Gelatino durante 14 días por solo US$1. Si te convence, continúas por US$17 al mes. Si no, cancelas sin compromiso.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/webp" href="../img/logo-icon.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#EA4760;
+    --rose-deep:#C92F51;
+    --coral:#F0644D;
+    --peach:#FFF0E7;
+    --cream:#FFF9F5;
+    --surface:#FFFFFF;
+    --text:#281719;
+    --body:#655556;
+    --muted:#88797A;
+    --border:#EEDBD3;
+    --green:#1B7847;
+    --green-bg:#E5F6EC;
+    --amber:#A65F10;
+    --amber-bg:#FFF1D8;
+    --grad:linear-gradient(135deg,#F0644D 0%,#EA4760 54%,#C92F51 100%);
+    --grad-soft:linear-gradient(145deg,#FFF3EA 0%,#FFE9ED 100%);
+    --shadow-sm:0 3px 14px rgba(58,27,28,.08);
+    --shadow-md:0 18px 48px rgba(82,38,38,.14);
+    --shadow-cta:0 12px 28px rgba(234,71,96,.30);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Nunito',ui-rounded,system-ui,-apple-system,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 92% 4%,rgba(240,100,77,.09),transparent 28rem),
+      radial-gradient(circle at 5% 33%,rgba(234,71,96,.06),transparent 26rem),
+      var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+  button,a{-webkit-tap-highlight-color:transparent}
+  .container{width:min(760px,calc(100% - 40px));margin-inline:auto}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ── Topbar ── */
+  .topbar{
+    min-height:68px;display:flex;align-items:center;justify-content:center;
+    position:sticky;top:0;z-index:90;
+    background:rgba(255,249,245,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;text-decoration:none}
+  .topbar .brand img{width:30px;height:30px}
+
+  /* ── Hero ── */
+  .hero{padding:52px 0 40px;text-align:center}
+  .hero .mascot{width:120px;height:120px;margin:0 auto 20px;filter:drop-shadow(0 8px 24px rgba(234,71,96,.18))}
+  .hero .eyebrow{
+    display:inline-block;padding:6px 16px;border-radius:999px;
+    background:var(--amber-bg);color:var(--amber);
+    font-size:13px;font-weight:800;letter-spacing:.02em;
+    margin-bottom:16px;
+  }
+  .hero h1{font-size:clamp(28px,5.5vw,42px);font-weight:900;line-height:1.15;margin-bottom:12px}
+  .hero h1 span{color:var(--rose)}
+  .hero .sub{font-size:clamp(16px,2.6vw,19px);color:var(--body);max-width:520px;margin:0 auto 32px}
+
+  /* ── Offer card ── */
+  .offer-card{
+    background:var(--surface);
+    border:2px solid var(--border);
+    border-radius:24px;
+    padding:40px 32px;
+    box-shadow:var(--shadow-md);
+    text-align:center;
+    margin-bottom:40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .offer-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:5px;
+    background:var(--grad);
+  }
+  .offer-card .price-row{
+    display:flex;align-items:baseline;justify-content:center;gap:8px;
+    margin:16px 0 6px;
+  }
+  .offer-card .price-big{font-size:56px;font-weight:900;color:var(--rose);line-height:1}
+  .offer-card .price-big sup{font-size:24px;vertical-align:super;margin-right:2px}
+  .offer-card .price-period{font-size:18px;font-weight:700;color:var(--body)}
+  .offer-card .trial-label{
+    display:inline-block;padding:6px 18px;border-radius:999px;
+    background:var(--green-bg);color:var(--green);
+    font-size:14px;font-weight:800;
+    margin-bottom:20px;
+  }
+  .offer-card .then{
+    font-size:15px;color:var(--muted);margin-bottom:24px;
+  }
+  .offer-card .then strong{color:var(--body);font-weight:700}
+
+  /* ── CTA ── */
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:17px 40px;border-radius:999px;
+    background:var(--grad);color:#fff;
+    font:800 17px/1.3 'Nunito',sans-serif;
+    text-decoration:none;
+    box-shadow:var(--shadow-cta);
+    transition:transform .22s var(--ease),box-shadow .22s var(--ease);
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(234,71,96,.36)}
+
+  /* ── Steps ── */
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin:40px 0;
+  }
+  .step{
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    padding:24px 16px;text-align:center;
+  }
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--peach);color:var(--rose);
+    font-size:15px;font-weight:900;margin-bottom:10px;
+  }
+  .step h3{font-size:15px;font-weight:800;margin-bottom:4px}
+  .step p{font-size:13px;color:var(--muted);line-height:1.4}
+  @media(max-width:580px){
+    .steps{grid-template-columns:1fr}
+  }
+
+  /* ── Benefits ── */
+  .benefits{margin:32px 0;text-align:left}
+  .benefits h2{text-align:center;font-size:clamp(22px,4vw,28px);font-weight:900;margin-bottom:20px}
+  .benefits ul{list-style:none;max-width:480px;margin:0 auto}
+  .benefits li{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:10px 0;font-size:16px;color:var(--body);
+  }
+  .benefits li svg{flex-shrink:0;width:22px;height:22px;color:var(--green);margin-top:2px}
+
+  /* ── Guarantee ── */
+  .guarantee{
+    background:var(--green-bg);border-radius:16px;
+    padding:28px 24px;text-align:center;margin:32px 0;
+  }
+  .guarantee svg{width:36px;height:36px;color:var(--green);margin-bottom:8px}
+  .guarantee h3{font-size:18px;font-weight:800;margin-bottom:6px}
+  .guarantee p{font-size:15px;color:var(--body);max-width:500px;margin:0 auto}
+
+  /* ── FAQ ── */
+  .faq{margin:40px 0}
+  .faq h2{text-align:center;font-size:clamp(22px,4vw,28px);font-weight:900;margin-bottom:20px}
+  .faq details{
+    border:1px solid var(--border);border-radius:14px;
+    padding:0;margin-bottom:10px;overflow:hidden;
+    background:var(--surface);
+  }
+  .faq summary{
+    font-weight:700;font-size:16px;padding:16px 20px;cursor:pointer;
+    list-style:none;display:flex;align-items:center;justify-content:space-between;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:'+';font-size:22px;font-weight:400;color:var(--rose);
+    transition:transform .2s;
+  }
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{padding:0 20px 16px;font-size:15px;color:var(--body);line-height:1.6}
+
+  /* ── Final CTA ── */
+  .final{
+    text-align:center;padding:40px 0 24px;
+  }
+  .final p{font-size:15px;color:var(--muted);margin-top:12px}
+
+  /* ── Footer ── */
+  footer{
+    padding:32px 0;text-align:center;border-top:1px solid var(--border);
+    margin-top:32px;
+  }
+  footer p{font-size:12px;color:var(--muted);line-height:1.6;max-width:600px;margin:0 auto 8px}
+  footer a{text-decoration:underline}
+  .footer-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .footer-links a{font-size:13px;color:var(--body);font-weight:600}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="brand" href="/gelatino/">
+    <img src="../img/gelatino.png" alt="" width="30" height="30">
+    Gelatino
+  </a>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <img class="mascot reveal" src="../img/gelatino.png" alt="Gelatino" width="120" height="120">
+      <span class="eyebrow reveal">Oferta especial</span>
+      <h1 class="reveal">¿No quieres comprometerte<br>con una suscripción?<br><span>Está bien.</span></h1>
+      <p class="sub reveal">Prueba Gelatino durante 14 días por solo US$1. Si te gusta, continúas. Si no, cancelas y no se cobra nada más.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="offer-card reveal">
+        <span class="trial-label">14 días de prueba</span>
+        <div class="price-row">
+          <span class="price-big"><sup>US$</sup>1</span>
+        </div>
+        <p class="then">Después de 14 días: <strong>US$17 / mes</strong>. Cancelas cuando quieras.</p>
+        <a class="cta" href="https://gelatin-app.vercel.app/consultas">
+          Probar por US$1
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="steps reveal">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Activa la prueba</h3>
+          <p>Solo US$1. Se activa directo en tu app.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Usa Gelatino 14 días</h3>
+          <p>Texto, foto, audio. Recetas adaptadas. Todo incluido.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Tú decides</h3>
+          <p>¿Te gusta? Sigue por US$17/mes. ¿No? Cancelas desde Perfil&nbsp;→&nbsp;Pagos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="benefits reveal">
+        <h2>Qué incluye tu prueba</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Respuestas por texto, foto y audio cada día</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Recetas adaptadas a lo que tengas en casa</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Gelatino te explica cada paso del protocolo</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Historial de conversaciones guardado</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Acceso completo — igual que la suscripción mensual</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="guarantee reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+        <h3>Sin riesgo.</h3>
+        <p>Si en los primeros 14 días no te convence, cancelas desde la app y no se cobra nada más. Y si sigues y luego cambias de opinión, tienes 60 días de garantía sobre tu suscripción.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="faq reveal">
+        <h2>Preguntas</h2>
+        <details>
+          <summary>¿Qué pasa después de los 14 días?</summary>
+          <p>Si no cancelas, tu prueba se convierte automáticamente en suscripción mensual de US$17. Puedes cancelar en cualquier momento desde Perfil → Pagos dentro del app.</p>
+        </details>
+        <details>
+          <summary>¿Recibo lo mismo que con la suscripción completa?</summary>
+          <p>Sí, exactamente lo mismo. Texto, foto, audio, recetas adaptadas, historial guardado — sin limitaciones durante tu prueba.</p>
+        </details>
+        <details>
+          <summary>¿Cómo cancelo si no me convence?</summary>
+          <p>Desde la app: Perfil → Pagos. También puedes escribir a nuestro soporte. Si cancelas dentro de los 14 días, no se te cobra nada más después del US$1 inicial.</p>
+        </details>
+        <details>
+          <summary>¿Necesito comprar Gelatin App otra vez?</summary>
+          <p>No. Gelatino funciona dentro de Gelatin App. La prueba activa las conversaciones con Gelatino; no vuelve a cobrar el protocolo que ya adquiriste.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="container reveal">
+      <a class="cta" href="https://gelatin-app.vercel.app/consultas">
+        Probar Gelatino por US$1
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <p>US$1 por 14 días. Después US$17/mes. Cancelas cuando quieras.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="support">¿Necesitas ayuda? Escríbenos a <a href="mailto:support.gelatinapp@gmail.com">support.gelatinapp@gmail.com</a>.</p>
+    <div class="footer-links">
+      <a href="/gelatino/reembolso/">Reembolso</a>
+      <a href="/gelatino/terminos/">Términos y Condiciones</a>
+      <a href="/gelatino/privacidad/">Política de Privacidad</a>
+    </div>
+    <p>Gelatino es una funcionalidad de inteligencia artificial integrada en Gelatin App. No reemplaza la atención de un profesional de salud. Los resultados dependen de cada persona y no se garantizan resultados específicos. Consulta a un profesional calificado antes de modificar tu alimentación, ejercicio o tratamiento.</p>
+    <p>La suscripción se renueva automáticamente tras el período de prueba. Puedes cancelar en cualquier momento desde Perfil → Pagos. Los correos electrónicos de acceso y soporte pueden tardar unos minutos.</p>
+    <p>&copy; 2026 Gelatino. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const io=new IntersectionObserver(function(ee){
+    ee.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})
+})();
+</script>
+</body>
+</html>
