@@ -1,126 +1,631 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff5f6">
-  <title>Gelatino 15X · Suscripción de Gelatin App</title>
-  <meta name="description" content="Adapta tus recetas, pregunta por foto o voz y entiende tu protocolo con Gelatino y Dr. Mark AI. Suscripción de Gelatin App por US$ 17 al mes.">
-  <link rel="icon" type="image/webp" href="img/logo-icon.webp">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #391b2c;
-      --secondary: #674c5b;
-      --accent: #97224d;
-      --line: #eed2da;
-      --paper: #fff7f8;
-      --serif: Georgia, "Times New Roman", serif;
-      font: 100%/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; }
-    h1, h2, p, ul { margin: 0; }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid #68294b; outline-offset: 3px; }
-    .page-width { width: min(100%, 30rem); margin-inline: auto; }
-    header { border-bottom: 1px solid var(--line); }
-    .toolbar { padding: 7px 16px; min-height: 59px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--ink); font: italic bold 21px/1.2 var(--serif); text-decoration: none; }
-    .brand img { border-radius: 9px; }
-    .help { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; font-weight: 650; }
-    main { padding: 16px 14px 28px; background: radial-gradient(ellipse 60% 22rem at 99% 0%, #ffe8ee, transparent); }
-    .intro { background: white; border: 1px solid #f3cbd8; border-radius: 20px; padding: 15px 17px; }
-    .intro-head { display: flex; align-items: center; gap: 12px; }
-    .mascot { display: block; width: 52px; height: 52px; object-fit: cover; border-radius: 15px; }
-    .intro-head span { display: block; font-size: .875rem; color: var(--secondary); }
-    .intro h1 { font: bold clamp(1.35rem, 5.2vw, 1.62rem)/1.15 var(--serif); letter-spacing: -.035em; margin-top: 2px; }
-    .intro p { font-size: .94rem; color: var(--secondary); margin-top: 9px; line-height: 1.45; }
-    .offer {
-      margin: 16px 0 0; border-radius: 22px; padding: 20px clamp(16px, 4vw, 22px) 18px;
-      background-color: #a42255;
-      background-image: radial-gradient(ellipse 85% 62% at 103% -10%, #ff9cbf 0%, #e85c8e 40%, transparent 78%), linear-gradient(150deg, #c7346a 0%, #ab2358 48%, #751847 100%);
-      color: #fff; box-shadow: 0 8px 18px -10px #74103f88;
-    }
-    .plan-label { display: inline-block; background: #ffda86; color: #512a10; border-radius: 999px; padding: 5px 11px; font-size: .6875rem; line-height: 1.2; letter-spacing: .055em; font-weight: 780; text-transform: uppercase; }
-    .offer h2 { font: italic bold clamp(1.85rem, 6vw, 2.1rem)/1.15 var(--serif); letter-spacing: -.04em; margin: 14px 0 7px; }
-    .price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .32em; }
-    .amount { font: bold 2.8rem/1.1 var(--serif); letter-spacing: -.05em; }
-    .period { font-size: 1rem; font-weight: 620; }
-    .perks { padding: 0; margin: 15px 0 18px; list-style: none; display: grid; gap: 9px; }
-    .perks li { display: flex; align-items: baseline; gap: 10px; font-size: 1rem; line-height: 1.32; font-weight: 620; }
-    .tick { flex: none; align-self: flex-start; width: 15px; height: 9px; margin: 4px 1px 0 2px; transform: rotate(-48deg); border-left: 2.5px solid #ffdc88; border-bottom: 2.5px solid #ffdc88; }
-    .buy { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; padding: 11px 14px; color: #8f1a48; background: white; border-radius: 999px; font-weight: 750; line-height: 1.3; text-decoration: none; text-align: center; }
-    .buy:hover { background: #fff2f6; }
-    .buy:focus-visible { outline-color: #ffe197; }
-    .renewal { margin-top: 10px; color: #fff4f7; text-align: center; font-size: .875rem; line-height: 1.4; }
-    .questions { margin-top: 27px; }
-    .questions h2 { margin: 0 3px 10px; font: bold 1.4rem/1.25 var(--serif); letter-spacing: -.035em; }
-    .faq-list { border: 1px solid var(--line); border-radius: 16px; background: white; padding-inline: 15px; }
-    details + details { border-top: 1px solid var(--line); }
-    summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding-block: 12px; font-weight: 600; cursor: pointer; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: ""; flex: 0 0 8px; height: 8px; margin-right: 3px; border: solid #ad5372; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-    details[open] summary::after { transform: rotate(225deg); }
-    details p { padding: 0 0 16px; font-size: .95rem; color: var(--secondary); }
-    footer { border-top: 1px solid var(--line); }
-    .footer-inner { padding: 19px 17px 30px; }
-    .support { font-size: .94rem; color: var(--secondary); }
-    .support a { overflow-wrap: anywhere; }
-    .footer-links { display: flex; flex-wrap: wrap; column-gap: 13px; margin: 8px 0; }
-    .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; font-weight: 600; }
-    .legal, .copy { color: var(--secondary); font-size: .813rem; line-height: 1.6; margin-top: 10px; }
-    @media (max-width: 359px) {
-      .intro { padding: 12px 14px; }
-      .mascot { width: 42px; height: 42px; }
-      .perks { gap: 7px; }
-    }
-    @media (min-width: 600px) {
-      main { padding: 20px 16px 32px; }
-      .offer { padding: 22px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelatino — Tu protocolo, contigo</title>
+<meta name="description" content="Gelatino es el acompañante conversacional dentro de Gelatin App: resuelve dudas, adapta recetas a lo que tengas en casa y te explica cada paso del protocolo por texto, foto o audio.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/webp" href="img/logo-icon.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#EA4760;
+    --rose-deep:#C92F51;
+    --coral:#F0644D;
+    --peach:#FFF0E7;
+    --cream:#FFF9F5;
+    --surface:#FFFFFF;
+    --text:#281719;
+    --body:#655556;
+    --muted:#88797A;
+    --border:#EEDBD3;
+    --green:#1B7847;
+    --green-bg:#E5F6EC;
+    --amber:#A65F10;
+    --amber-bg:#FFF1D8;
+    --grad:linear-gradient(135deg,#F0644D 0%,#EA4760 54%,#C92F51 100%);
+    --grad-soft:linear-gradient(145deg,#FFF3EA 0%,#FFE9ED 100%);
+    --shadow-sm:0 3px 14px rgba(58,27,28,.08);
+    --shadow-md:0 18px 48px rgba(82,38,38,.14);
+    --shadow-cta:0 12px 28px rgba(234,71,96,.30);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Nunito',ui-rounded,system-ui,-apple-system,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 92% 4%,rgba(240,100,77,.09),transparent 28rem),
+      radial-gradient(circle at 5% 33%,rgba(234,71,96,.06),transparent 26rem),
+      var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+  button,a{-webkit-tap-highlight-color:transparent}
+  .container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+  .narrow{width:min(760px,calc(100% - 40px));margin-inline:auto}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .topbar{
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    background:rgba(255,249,245,.88);
+    border-bottom:1px solid rgba(238,219,211,.8);
+    backdrop-filter:blur(14px);
+    position:sticky;
+    top:0;
+    z-index:30;
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand img{width:42px;height:42px}
+  .brand strong{font-size:22px;font-weight:900;letter-spacing:-.4px}
+  .nav-cta{
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 18px;
+    border:1.5px solid var(--rose);
+    border-radius:999px;
+    color:var(--rose-deep);
+    font-size:14px;
+    font-weight:900;
+    text-decoration:none;
+  }
+  .hero{padding:64px 0 54px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.84fr);gap:72px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 12px;border-radius:999px;
+    background:var(--peach);color:var(--rose-deep);
+    font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1px;
+  }
+  .eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--rose)}
+  h1{
+    max-width:720px;
+    margin-top:18px;
+    font-size:clamp(42px,6vw,72px);
+    line-height:.98;
+    letter-spacing:-2.6px;
+    font-weight:900;
+  }
+  .accent{color:var(--rose)}
+  .hero-copy{
+    max-width:620px;
+    margin-top:22px;
+    font-size:clamp(18px,2vw,21px);
+    line-height:1.52;
+    color:var(--body);
+  }
+  .hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:30px}
+  .cta{
+    min-height:58px;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:15px 25px;
+    background:var(--grad);color:#fff;
+    border:0;border-radius:999px;
+    box-shadow:var(--shadow-cta);
+    text-decoration:none;
+    font-size:17px;font-weight:900;
+    transition:transform .18s var(--ease),box-shadow .18s var(--ease);
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(234,71,96,.36)}
+  .cta.secondary{background:#fff;color:var(--rose-deep);border:1.5px solid var(--border);box-shadow:var(--shadow-sm)}
+  .microcopy{margin-top:14px;color:var(--muted);font-size:13px;font-weight:700}
+  .microcopy span+span::before{content:'·';margin:0 8px;color:var(--border)}
+
+  .phone-stage{position:relative;min-height:650px;display:grid;place-items:center}
+  .phone-halo{
+    position:absolute;width:480px;height:480px;border-radius:50%;
+    background:radial-gradient(circle,#FFE0D4 0%,#FFE9EC 52%,rgba(255,249,245,0) 72%);
+  }
+  .phone{
+    position:relative;
+    width:360px;
+    min-height:650px;
+    border:10px solid #2A2222;
+    border-radius:48px;
+    background:#FFFBF8;
+    box-shadow:0 38px 70px rgba(50,26,27,.24),inset 0 0 0 1px rgba(255,255,255,.5);
+    overflow:hidden;
+    transform:rotate(1.3deg);
+  }
+  .phone-notch{width:112px;height:28px;border-radius:0 0 18px 18px;background:#211B1B;margin:0 auto}
+  .app-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 13px;border-bottom:1px solid var(--border)}
+  .app-head strong{display:block;font-size:23px;line-height:1}
+  .app-head span{display:block;margin-top:5px;color:var(--muted);font-size:13px}
+  .mini-mascot{width:58px;height:58px;object-fit:contain}
+  .chat{padding:20px 17px 112px}
+  .bubble{max-width:84%;padding:13px 15px;border-radius:18px;font-size:15px;line-height:1.42;box-shadow:0 1px 0 rgba(45,27,27,.04)}
+  .bubble.user{margin-left:auto;background:var(--peach);border-bottom-right-radius:6px}
+  .answer-row{display:flex;gap:8px;align-items:flex-end;margin-top:13px}
+  .avatar{width:30px;height:30px;object-fit:contain;flex:0 0 30px}
+  .bubble.bot{background:#fff;border:1px solid var(--border);border-bottom-left-radius:6px}
+  .limit-card{margin-top:20px;padding:17px;border:1.5px solid #F3B3BE;border-radius:20px;background:linear-gradient(145deg,#FFF 0%,#FFF4F2 100%);text-align:center}
+  .limit-card img{width:88px;margin:0 auto 5px}
+  .limit-card strong{display:block;font-size:17px;line-height:1.25}
+  .limit-card p{font-size:13px;color:var(--body);margin-top:6px}
+  .mini-cta{display:block;margin-top:13px;padding:12px 16px;background:var(--grad);color:#fff;border-radius:999px;text-decoration:none;font-size:14px;font-weight:900}
+  .composer{position:absolute;left:0;right:0;bottom:0;padding:13px 14px 17px;background:rgba(255,251,248,.96);border-top:1px solid var(--border)}
+  .composer-inner{display:flex;align-items:center;gap:9px;border:1.5px solid var(--border);border-radius:999px;background:#fff;padding:7px 8px 7px 14px}
+  .composer-inner span{flex:1;color:var(--muted);font-size:13px}
+  .send{width:38px;height:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900}
+  .float-pill{
+    position:absolute;z-index:3;
+    display:flex;align-items:center;gap:9px;
+    padding:12px 15px;border:1px solid rgba(238,219,211,.85);border-radius:16px;
+    background:rgba(255,255,255,.93);box-shadow:var(--shadow-md);
+    color:var(--text);font-size:13px;font-weight:900;
+    backdrop-filter:blur(9px);
+  }
+  .float-pill svg{width:20px;height:20px;color:var(--rose)}
+  .float-pill.one{top:90px;left:-8px}
+  .float-pill.two{right:-10px;bottom:105px}
+
+  .trustbar{padding:0 0 70px}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:22px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
+  .trust-item{padding:20px 16px;text-align:center}
+  .trust-item+.trust-item{border-left:1px solid var(--border)}
+  .trust-item svg{width:23px;height:23px;color:var(--rose);margin:0 auto 8px}
+  .trust-item strong{display:block;font-size:14px}
+  .trust-item span{display:block;margin-top:2px;color:var(--muted);font-size:12px}
+
+  section{padding:78px 0}
+  .section-soft{background:var(--grad-soft);border-block:1px solid rgba(238,219,211,.65)}
+  .section-head{max-width:720px;margin:0 auto 34px;text-align:center}
+  .kicker{color:var(--rose-deep);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1.3px}
+  h2{margin-top:9px;font-size:clamp(31px,4vw,48px);line-height:1.08;letter-spacing:-1.25px;font-weight:900}
+  .section-head p{max-width:610px;margin:14px auto 0;color:var(--body);font-size:17px;line-height:1.6}
+
+  .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .problem-card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:var(--shadow-sm)}
+  .problem-card .icon{width:46px;height:46px;border-radius:14px;background:var(--peach);display:grid;place-items:center;color:var(--rose-deep)}
+  .problem-card .icon svg{width:24px;height:24px}
+  .problem-card h3{margin-top:16px;font-size:19px;line-height:1.2}
+  .problem-card p{margin-top:8px;color:var(--body);font-size:15px;line-height:1.58}
+
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feature{position:relative;background:#fff;border:1px solid var(--border);border-radius:24px;padding:25px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .feature::after{content:'';position:absolute;right:-30px;bottom:-38px;width:105px;height:105px;border-radius:50%;background:var(--peach);opacity:.6}
+  .feature .num{position:relative;z-index:1;color:var(--rose);font-size:12px;font-weight:900;letter-spacing:1px}
+  .feature h3{position:relative;z-index:1;margin-top:10px;font-size:20px;line-height:1.2}
+  .feature p{position:relative;z-index:1;margin-top:9px;color:var(--body);font-size:14.5px;line-height:1.58}
+
+  .media-panel{display:grid;grid-template-columns:.88fr 1.12fr;gap:36px;align-items:center}
+  .media-art{min-height:410px;display:grid;place-items:center;position:relative}
+  .media-art::before{content:'';position:absolute;width:360px;height:360px;border-radius:50%;background:linear-gradient(145deg,#FFE5D7,#FFDDE4)}
+  .media-art img{position:relative;z-index:2;width:270px;filter:drop-shadow(0 24px 24px rgba(75,31,36,.18))}
+  .media-copy h2{font-size:clamp(32px,4vw,50px)}
+  .media-copy>p{margin-top:14px;color:var(--body);font-size:17px}
+  .mode-list{display:grid;gap:12px;margin-top:24px}
+  .mode{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:17px;padding:15px}
+  .mode svg{width:23px;height:23px;flex:0 0 23px;color:var(--rose)}
+  .mode strong{display:block;font-size:15px}
+  .mode span{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+
+  .boundaries{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .boundary{border-radius:23px;padding:25px}
+  .boundary.yes{background:var(--green-bg);border:1px solid #B9E5CC}
+  .boundary.no{background:#fff;border:1px solid var(--border)}
+  .boundary h3{font-size:19px}
+  .boundary ul{list-style:none;display:grid;gap:12px;margin-top:17px}
+  .boundary li{display:flex;gap:10px;align-items:flex-start;color:var(--body);font-size:14.5px}
+  .check,.cross{font-size:17px;font-weight:900;line-height:1.3}
+  .check{color:var(--green)}.cross{color:var(--rose)}
+
+  .plan-hero{
+    max-width:520px;
+    margin:0 auto 24px;
+    background:linear-gradient(180deg,#FFF6F3 0%,#fff 35%);
+    border:2px solid var(--rose);
+    border-radius:24px;
+    padding:32px;
+    box-shadow:0 20px 46px rgba(201,47,81,.16);
+    text-align:center;
+    position:relative;
+  }
+  .plan-hero .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 13px;border-radius:999px;background:var(--rose);color:#fff;box-shadow:0 7px 18px rgba(201,47,81,.24);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.6px}
+  .plan-hero .plan-icon{width:62px;height:62px;border-radius:18px;background:var(--peach);display:grid;place-items:center;color:var(--rose);margin:0 auto 14px}
+  .plan-hero .plan-icon svg{width:30px;height:30px}
+  .plan-hero h3{font-size:28px;line-height:1.1;letter-spacing:-.5px}
+  .plan-hero .plan-sub{margin-top:10px;color:var(--body);font-size:15px;line-height:1.5}
+  .plan-hero .price{margin-top:20px;font-size:52px;font-weight:900;line-height:1;letter-spacing:-1.5px}
+  .plan-hero .price sup{font-size:17px;vertical-align:top;letter-spacing:0}
+  .plan-hero .price small{font-size:14px;color:var(--muted);letter-spacing:0}
+  .plan-hero .daily-equivalent{display:block;margin-top:7px;color:var(--rose-deep);font-size:13px;font-weight:900}
+  .plan-hero .plan-list{list-style:none;display:grid;gap:10px;margin:21px 0 0;padding-top:18px;border-top:1px solid var(--border);text-align:left}
+  .plan-hero .plan-list li{display:flex;gap:9px;color:var(--body);font-size:14.5px;line-height:1.35}
+  .plan-hero .plan-list svg{width:18px;height:18px;flex:0 0 18px;color:var(--green)}
+  .plan-hero .cta{width:100%;margin-top:22px;font-size:17px}
+
+  .checkout-panel{max-width:520px;margin:0 auto;background:#fff;border:1.5px solid #E8C9CF;border-radius:24px;padding:22px;box-shadow:0 17px 42px rgba(68,42,35,.10)}
+  .checkout-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .checkout-trust span{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;color:var(--body);font-size:11.5px;font-weight:800;text-align:center}
+  .checkout-trust span+span{border-left:1px solid var(--border)}
+  .checkout-trust svg{width:17px;height:17px;flex:0 0 17px;color:var(--green)}
+  .pricing-note{margin:13px auto 0;color:var(--muted);text-align:center;font-size:10.5px}
+
+  .guarantee{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;border:1.5px solid #B9E5CC;border-radius:26px;padding:28px;box-shadow:var(--shadow-sm)}
+  .guarantee-mark{width:82px;height:82px;border-radius:50%;background:var(--green-bg);display:grid;place-items:center;color:var(--green)}
+  .guarantee-mark svg{width:42px;height:42px}
+  .guarantee h3{font-size:24px;line-height:1.15}
+  .guarantee p{margin-top:8px;color:var(--body);font-size:15px}
+
+  .faq-list{background:#fff;border:1px solid var(--border);border-radius:24px;padding:4px 24px;box-shadow:var(--shadow-sm)}
+  details{padding:20px 0;border-bottom:1px solid var(--border)}
+  details:last-child{border-bottom:0}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:16px;font-weight:900}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';width:29px;height:29px;border-radius:50%;background:var(--peach);display:grid;place-items:center;color:var(--rose);font-size:20px;line-height:1;flex:0 0 29px;transition:transform .2s ease}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:13px 42px 0 0;color:var(--body);font-size:14.5px;line-height:1.65}
+
+  .final-band{padding:0 0 80px}
+  .final-box{position:relative;overflow:hidden;background:var(--grad);border-radius:30px;padding:50px 38px;text-align:center;color:#fff;box-shadow:0 24px 54px rgba(201,47,81,.27)}
+  .final-box::before,.final-box::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.11)}
+  .final-box::before{width:190px;height:190px;top:-100px;right:-55px}
+  .final-box::after{width:150px;height:150px;bottom:-90px;left:-45px}
+  .final-box>*{position:relative;z-index:1}
+  .final-box img{width:122px;margin:0 auto 10px;filter:drop-shadow(0 13px 14px rgba(75,20,32,.20))}
+  .final-box h2{font-size:clamp(31px,5vw,50px)}
+  .final-box p{max-width:590px;margin:12px auto 24px;color:rgba(255,255,255,.92);font-size:17px}
+  .final-box .cta{background:#fff;color:var(--rose-deep);box-shadow:0 12px 26px rgba(93,19,39,.20)}
+
+  footer{border-top:1px solid var(--border);padding:34px 0 45px;background:#fff}
+  .footer-inner{text-align:center}
+  .support{font-size:14px;color:var(--body)}
+  .support a{color:var(--rose-deep);font-weight:900;text-decoration:none}
+  .footer-links{margin-top:15px;display:flex;justify-content:center;gap:17px;flex-wrap:wrap}
+  .footer-links a{color:var(--rose-deep);font-size:13px;font-weight:900;text-decoration:none}
+  .legal{max-width:820px;margin:18px auto 0;color:var(--muted);font-size:12px;line-height:1.65}
+  .copy{margin-top:13px;color:var(--muted);font-size:12px}
+
+  @media(max-width:900px){
+    .hero{padding-top:40px}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px;text-align:center}
+    .hero-grid>*{min-width:0;max-width:100%}
+    .hero-copy{margin-inline:auto}
+    .hero-actions{justify-content:center}
+    .phone-stage{min-height:620px}
+    .float-pill.one{left:8%}.float-pill.two{right:8%}
+    .feature-grid{grid-template-columns:1fr}
+    .media-panel{grid-template-columns:1fr;text-align:center}
+    .mode{text-align:left}
+    .media-copy{order:-1}
+  }
+  @media(max-width:680px){
+    .container,.narrow{width:min(1120px,calc(100% - 28px))}
+    .topbar{min-height:66px}
+    .brand img{width:38px;height:38px}.brand strong{font-size:19px}
+    .nav-cta{padding:8px 13px;font-size:13px}
+    .hero{padding:32px 0 40px}
+    h1{font-size:45px;letter-spacing:-1.7px}
+    .hero-copy{font-size:17px}
+    .hero-actions{display:grid}
+    .hero-actions .cta{width:100%}
+    .phone-stage{min-height:610px}
+    .phone-halo{width:min(480px,100%);height:auto;aspect-ratio:1}
+    .phone{width:min(340px,100%);min-height:610px;border-width:8px;border-radius:42px;transform:none}
+    .float-pill{display:none}
+    .trustbar{padding-bottom:48px}
+    .trust-grid{grid-template-columns:1fr 1fr}
+    .trust-item:nth-child(3){border-left:0;border-top:1px solid var(--border)}
+    .trust-item:nth-child(4){border-top:1px solid var(--border)}
+    section{padding:58px 0}
+    .problem-grid,.boundaries{grid-template-columns:1fr}
+    .media-art{min-height:330px}.media-art::before{width:300px;height:300px}.media-art img{width:225px}
+    .checkout-panel{max-width:100%}
+    .checkout-trust{grid-template-columns:1fr;gap:10px}
+    .checkout-trust span+span{border-left:0}
+    .pricing-note{max-width:290px}
+    .guarantee{grid-template-columns:1fr;text-align:center}.guarantee-mark{margin:auto}
+    .final-box{padding:38px 20px}
+    .plan-hero{padding:24px 20px}
+    .plan-hero .price{font-size:44px}
+  }
+  @media(max-width:370px){
+    h1{font-size:39px}
+    .phone{width:100%}
+    .chat{padding-inline:13px}
+    .bubble{font-size:14px}
+    .trust-item{padding:17px 9px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .cta{transition:none}
+  }
+</style>
 </head>
 <body>
-  <header id="inicio">
-    <div class="toolbar page-width">
-      <a class="brand" href="#inicio" aria-label="Gelatin App, inicio"><img src="img/logo-icon.webp" width="30" height="30" alt="">Gelatin App</a>
-      <a class="help" href="#ayuda">Ayuda</a>
-    </div>
-  </header>
-  <main class="page-width">
-    <section class="intro" id="como-funciona" aria-labelledby="intro-heading">
-      <div class="intro-head">
-        <img class="mascot" src="img/gelatino.png" width="52" height="52" alt="">
-        <div><span>Gelatino en tu cocina</span><h1 id="intro-heading">Tu receta de hoy</h1></div>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#inicio" aria-label="Gelatino — inicio">
+      <img src="img/logo-icon.webp" alt="" width="42" height="42">
+      <strong>Gelatino</strong>
+    </a>
+    <a class="nav-cta" href="#plan">Suscribirme</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Dentro de Gelatin App</span>
+        <h1>Tu protocolo,<br><span class="accent">contigo.</span></h1>
+        <p class="hero-copy">Habla con Gelatino por texto, foto o audio para resolver dudas, adaptar recetas a lo que tengas en casa y entender cada paso de tu protocolo — sin salir de la aplicación.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#plan">
+            Empezar con Gelatino
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="cta secondary" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+        <p class="microcopy"><span>Suscripción mensual</span><span>Cancela cuando quieras</span><span>60 días de garantía</span></p>
       </div>
-      <p>¿Te falta un ingrediente? Dile qué tienes a mano y te sugiere cómo sustituirlo.</p>
-    </section>
-    <section class="offer" id="planes" aria-labelledby="plan-title">
-      <span class="plan-label">Suscripción mensual</span>
-      <h2 id="plan-title">Gelatino 15X</h2>
-      <p class="price"><span class="amount">US$ 17</span><span class="period">/ mes</span></p>
-      <ul class="perks" id="beneficios" aria-label="Beneficios de la suscripción">
-        <li><span class="tick" aria-hidden="true"></span>Adapta recetas a tus ingredientes.</li>
-        <li><span class="tick" aria-hidden="true"></span>Pide ideas con una foto de tu plato.</li>
-        <li><span class="tick" aria-hidden="true"></span>Pregunta por voz mientras cocinas.</li>
-        <li><span class="tick" aria-hidden="true"></span>Aclara cada paso con Dr. Mark AI.</li>
-      </ul>
-      <a class="buy" href="https://gelatin-app.vercel.app/consultas">Suscribirme en la app por US$ 17/mes</a>
-      <p class="renewal">Se renueva cada mes. Cancela en Perfil → Pagos.</p>
-    </section>
-    <section class="questions" id="ayuda" aria-labelledby="faq-title">
-      <h2 id="faq-title">Preguntas frecuentes</h2>
-      <div class="faq-list">
+
+      <div class="phone-stage" aria-label="Ejemplo de una conversación dentro de Gelatino">
+        <div class="phone-halo" aria-hidden="true"></div>
+        <div class="float-pill one" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L8 18l-4 1 1-4z"/></svg>
+          Adapta tus recetas
+        </div>
+        <div class="float-pill two" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 21"/></svg>
+          Envía una foto
+        </div>
+        <div class="phone">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="app-head">
+            <div><strong>Gelatino</strong><span>Tu protocolo, contigo</span></div>
+            <img class="mini-mascot" src="img/gelatino.png" alt="" width="58" height="58">
+          </div>
+          <div class="chat">
+            <div class="bubble user">Solo tengo pollo, brócoli y limón. ¿Qué puedo cenar que encaje con mi protocolo?</div>
+            <div class="answer-row">
+              <img class="avatar" src="img/gelatino.png" alt="" width="30" height="30">
+              <div class="bubble bot">Puedes preparar un pollo al limón con brócoli al vapor. Te organizo la receta adaptada a tu día de protocolo.</div>
+            </div>
+            <div class="limit-card">
+              <img src="img/gelatino.png" alt="" width="88" height="88">
+              <strong>¿Quieres seguir conversando?</strong>
+              <p>Suscríbete a Gelatino para más conversaciones, recetas adaptadas y explicaciones paso a paso.</p>
+              <a class="mini-cta" href="#plan">Ver suscripción</a>
+            </div>
+          </div>
+          <div class="composer" aria-hidden="true">
+            <div class="composer-inner"><span>Escribe tu mensaje…</span><div class="send">↑</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trustbar">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L8 18l-4 1 1-4z"/></svg>
+        <strong>Texto</strong><span>pregunta con tus palabras</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 21"/></svg>
+        <strong>Foto</strong><span>muestra lo que tienes en casa</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 10a7 7 0 0014 0M12 17v5m-4 0h8"/></svg>
+        <strong>Audio</strong><span>habla en vez de escribir</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <strong>Dentro del app</strong><span>sin instalar otra herramienta</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Una ayuda práctica</span>
+        <h2>No necesitas buscar más información. Necesitas saber qué hacer ahora.</h2>
+        <p>Gelatino reúne el contexto de tu protocolo en una conversación sencilla para ayudarte a avanzar con más claridad.</p>
+      </div>
+      <div class="problem-grid">
+        <article class="problem-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/></svg></div>
+          <h3>Menos búsquedas sueltas</h3>
+          <p>En lugar de abrir varias páginas y comparar respuestas, preguntas dentro del mismo lugar donde sigues tu protocolo.</p>
+        </article>
+        <article class="problem-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <h3>Menos dudas acumuladas</h3>
+          <p>Pregunta en el momento en que surge la duda y vuelve a tu rutina sin convertir una decisión pequeña en una pausa de varios días.</p>
+        </article>
+        <article class="problem-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg></div>
+          <h3>Recetas con lo que tienes en casa</h3>
+          <p>Dile qué ingredientes tienes y Gelatino te organiza una receta que encaje con tu día de protocolo, sin necesidad de ir al supermercado.</p>
+        </article>
+        <article class="problem-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7h-9m9 5h-9m9 5h-9M7 7l-2 2-1-1m3 4-2 2-1-1m3 4-2 2-1-1"/></svg></div>
+          <h3>Cada paso del protocolo, explicado</h3>
+          <p>Cuando un paso del protocolo no queda claro, Gelatino te lo explica con calma para que entiendas qué estás haciendo y por qué.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Cómo funciona</span>
+        <h2>Pregunta. Entiende. Continúa.</h2>
+        <p>Sin menús complicados ni una nueva aplicación para aprender.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <span class="num">01 · ABRE</span>
+          <h3>Entra a Gelatino desde el menú del app</h3>
+          <p>Tu protocolo continúa disponible normalmente. Gelatino es una conversación aparte, dentro de la misma aplicación.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="num">02 · PREGUNTA</span>
+          <h3>Escribe, envía una foto o graba un audio</h3>
+          <p>Elige la forma más cómoda de explicar lo que necesitas en ese momento.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="num">03 · AVANZA</span>
+          <h3>Recibe una respuesta que conoce tu protocolo</h3>
+          <p>Obtén orientación práctica sobre tu rutina, tus ingredientes y tu siguiente paso.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="container media-panel">
+      <div class="media-art reveal">
+        <img src="img/gelatino.png" alt="Personaje Gelatino" width="270" height="270">
+      </div>
+      <div class="media-copy reveal">
+        <span class="kicker">Habla como te resulte más fácil</span>
+        <h2>Una conversación que se adapta a ti.</h2>
+        <p>No hace falta escribir una pregunta perfecta. Puedes explicar la situación con tus propias palabras y usar la cámara o el micrófono cuando ayuden.</p>
+        <div class="mode-list">
+          <div class="mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg>
+            <div><strong>Texto para preguntas rápidas</strong><span>Ideal para dudas concretas sobre el día o el protocolo.</span></div>
+          </div>
+          <div class="mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 21"/></svg>
+            <div><strong>Foto para mostrar ingredientes</strong><span>Envía lo que tengas en la nevera y recibe una receta adaptada a tu protocolo.</span></div>
+          </div>
+          <div class="mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 10a7 7 0 0014 0M12 17v5m-4 0h8"/></svg>
+            <div><strong>Audio cuando prefieras hablar</strong><span>Graba tu mensaje y Gelatino lo convierte en una conversación de texto.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow">
+      <div class="section-head reveal">
+        <span class="kicker">Límites claros</span>
+        <h2>Una ayuda para tu rutina. No un consultorio médico.</h2>
+        <p>Gelatino acompaña el uso del producto sin prometer diagnóstico, tratamiento ni resultados específicos.</p>
+      </div>
+      <div class="boundaries">
+        <div class="boundary yes reveal">
+          <h3>Gelatino sí puede ayudarte a:</h3>
+          <ul>
+            <li><span class="check">✓</span><span>Entender instrucciones y contenidos del protocolo.</span></li>
+            <li><span class="check">✓</span><span>Adaptar recetas con los ingredientes que tengas disponibles.</span></li>
+            <li><span class="check">✓</span><span>Explicar cada paso del protocolo de forma clara.</span></li>
+            <li><span class="check">✓</span><span>Mantener continuidad con lo que tú misma compartiste.</span></li>
+          </ul>
+        </div>
+        <div class="boundary no reveal">
+          <h3>Gelatino no:</h3>
+          <ul>
+            <li><span class="cross">×</span><span>Diagnostica enfermedades o interpreta síntomas como un profesional.</span></li>
+            <li><span class="cross">×</span><span>Prescribe, suspende o modifica medicamentos.</span></li>
+            <li><span class="cross">×</span><span>Sustituye atención médica, nutricional o de emergencia.</span></li>
+            <li><span class="cross">×</span><span>Garantiza pérdida de peso ni resultados de salud.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft" id="plan">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Tu suscripción</span>
+        <h2>Todo incluido en un solo plan.</h2>
+        <p>Texto, foto, audio y recetas adaptadas — todo lo que necesitas para seguir tu protocolo con más claridad.</p>
+      </div>
+      <div style="max-width:520px;margin:0 auto 16px;text-align:center" class="reveal">
+        <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;background:var(--green-bg);color:var(--green);font-size:13px;font-weight:900">✓ Tu protocolo de 30 días sigue abierto, tengas o no una suscripción</span>
+      </div>
+
+      <div class="plan-hero reveal">
+        <span class="badge">Gelatino</span>
+        <div class="plan-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m3 5 4.5 4L12 3l4.5 6L21 5l-2 14H5L3 5Z"/></svg>
+        </div>
+        <h3>Gelatino</h3>
+        <p class="plan-sub">Conversaciones ilimitadas con texto, foto y audio. Recetas adaptadas a tus ingredientes. Todo dentro de tu app.</p>
+        <div class="price"><sup>US$</sup>17 <small>/ mes</small></div>
+        <span class="daily-equivalent">Equivale a aprox. US$0,57 al día</span>
+        <ul class="plan-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Respuestas incluidas cada día — texto, foto y audio</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Recetas adaptadas a lo que tengas en casa</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Gelatino te explica cada paso del protocolo</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Historial de conversaciones guardado</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Se activa directamente en tu app</span></li>
+        </ul>
+        <a class="cta" href="https://gelatin-app.vercel.app/consultas">
+          Suscribirme ahora
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="checkout-panel reveal">
+        <div class="checkout-trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>Pago seguro dentro del app</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.34-5.66M20 4v6h-6"/></svg>60 días de garantía</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2v4M18 2v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>Renovación mensual clara</span>
+        </div>
+        <p class="pricing-note">El cargo se realiza mensualmente en dólares estadounidenses. Puedes cancelar en cualquier momento desde Perfil → Pagos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow">
+      <div class="guarantee reveal">
+        <div class="guarantee-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <h3>60 días para probarlo con tranquilidad.</h3>
+          <p>Tu suscripción está cubierta por una garantía incondicional de 60 días. Si decides que Gelatino no es para ti, puedes solicitar el reembolso dentro de ese período.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="narrow">
+      <div class="section-head reveal">
+        <span class="kicker">Preguntas frecuentes</span>
+        <h2>Antes de suscribirte.</h2>
+      </div>
+      <div class="faq-list reveal">
         <details>
           <summary>¿Necesito comprar Gelatin App otra vez?</summary>
-          <p>No. Si ya tienes el protocolo, puedes seguir usándolo. La suscripción a Gelatino 15X es opcional y se activa dentro de la misma app.</p>
+          <p>No. Gelatino funciona dentro de Gelatin App. La suscripción amplía las conversaciones con Gelatino; no vuelve a cobrar el protocolo que ya adquiriste.</p>
+        </details>
+        <details>
+          <summary>¿Qué incluye Gelatino?</summary>
+          <p>Respuestas por texto, foto y audio cada día, recetas adaptadas a tus ingredientes, explicaciones claras de cada paso del protocolo y un historial guardado de tus conversaciones. Todo dentro de tu Gelatin App.</p>
         </details>
         <details>
           <summary>¿Puedo enviar fotos y audios?</summary>
-          <p>Con Gelatino 15X puedes consultar con una foto o enviar un audio breve. La imagen se procesa para responder a la conversación y el audio se transcribe a texto.</p>
+          <p>Sí. Puedes enviar una foto dentro de un mensaje y audios breves. La imagen se procesa para responderte y el audio se transcribe a texto.</p>
         </details>
         <details>
           <summary>¿Gelatino puede decirme qué medicamento tomar?</summary>
@@ -128,21 +633,32 @@
         </details>
         <details>
           <summary>¿Cómo se usan mis conversaciones?</summary>
-          <p>Gelatino usa lo que le cuentas para responder sobre tu protocolo. Consulta cómo se tratan tus datos en la <a href="/gelatino/privacidad/">Política de Privacidad</a>.</p>
+          <p>El contenido se utiliza para responderte y mantener continuidad dentro del servicio. No se usa para anuncios, entrenamiento ni soporte humano. El historial y el contexto se conservan mientras tu perfil exista; los registros técnicos de uso, sin el contenido de tus mensajes, por hasta 90 días. Consulta la Política de Privacidad para más detalles.</p>
         </details>
         <details>
           <summary>¿Cómo cancelo la suscripción?</summary>
-          <p>Si te suscribes al 15X desde la app, abre Perfil → Pagos para solicitar la cancelación. Si necesitas ayuda, utiliza el contacto de soporte que aparece al pie de esta página.</p>
+          <p>Puedes cancelarla en cualquier momento desde <strong>Perfil → Pagos</strong> dentro del app, o escribiendo a nuestro soporte. Conservas el acceso hasta el final del período ya pagado.</p>
         </details>
         <details>
-          <summary>¿Cuánto cuesta y cuándo se cobra?</summary>
-          <p>Gelatino 15X cuesta US$ 17 al mes. El cobro se renueva mensualmente hasta que canceles. Puedes revisar el importe antes de confirmar el pago.</p>
+          <summary>¿Qué pasa si no me convence?</summary>
+          <p>Tienes 60 días de garantía incondicional. Si decides que Gelatino no es para ti, puedes solicitar el reembolso completo dentro de ese período escribiendo a nuestro soporte.</p>
         </details>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <div class="final-band">
+    <div class="container final-box reveal">
+      <img src="img/gelatino.png" alt="" width="122" height="122">
+      <h2>Tu siguiente pregunta no tiene que quedarse para después.</h2>
+      <p>Suscríbete a Gelatino y continúa tu protocolo con recetas adaptadas y conversaciones por texto, foto o audio.</p>
+      <a class="cta" href="https://gelatin-app.vercel.app/consultas">Suscribirme ahora</a>
+    </div>
+  </div>
+</main>
+
 <footer>
-  <div class="page-width footer-inner">
+  <div class="container footer-inner">
     <p class="support">¿Necesitas ayuda con tu acceso, pago o cancelación? Escríbenos a <a href="mailto:support.gelatinapp@gmail.com">support.gelatinapp@gmail.com</a>.</p>
     <div class="footer-links">
       <a href="/gelatino/reembolso/">Reembolso</a>
@@ -154,5 +670,18 @@
     <p class="copy">© 2026 Gelatina · Todos los derechos reservados</p>
   </div>
 </footer>
+
+<script>
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.10,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(element){observer.observe(element);});
+</script>
+
 </body>
 </html>
