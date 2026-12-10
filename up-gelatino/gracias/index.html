@@ -11,8 +11,7 @@
 <!--
   THANK YOU / COMPLIANCE — GELATINO · DIGISTORE24
   URL sugerida en Digistore24: /up-gelatino/gracias/
-  Admite ?plan=go, ?plan=plus o ?plan=pro para personalizar el nombre del plan.
-  Confirmar antes de publicar: URL final de Gelatin App y descriptor del cargo.
+  Plan único: Gelatino US$17/mes.
 -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,8 +160,8 @@
         </div>
         <p class="eyebrow">Pago confirmado</p>
         <h1>¡Listo! Gelatino sigue contigo.</h1>
-        <p class="hero-text">Tu suscripción fue confirmada. Ahora puedes volver a Gelatin App y continuar la conversación con el límite de tu plan.</p>
-        <div class="plan-status"><span id="purchased-plan">Suscripción mensual activa</span></div>
+        <p class="hero-text">Tu suscripción fue confirmada. Ahora puedes volver a Gelatin App y conversar con Gelatino por texto, foto o audio.</p>
+        <div class="plan-status"><span>Gelatino · US$17/mes · Activa</span></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <img src="../img/gelatino.png" alt="" width="190" height="190">
@@ -199,7 +198,7 @@
           </div>
           <div class="step">
             <div class="step-number">3</div>
-            <div><h3>Continúa tu conversación</h3><p>Pregunta por texto, foto o audio y utiliza el número de respuestas incluido en tu plan.</p></div>
+            <div><h3>Continúa tu conversación</h3><p>Pregunta por texto, foto o audio — Gelatino te acompaña durante todo el protocolo.</p></div>
           </div>
         </div>
       </section>
@@ -248,7 +247,7 @@
         </details>
         <details>
           <summary>¿Mi protocolo de 30 días cambia?</summary>
-          <p>No. El protocolo, las recetas y tu progreso siguen disponibles. La suscripción modifica únicamente el límite de conversaciones con Gelatino.</p>
+          <p>No. El protocolo, las recetas y tu progreso siguen disponibles. Gelatino es un complemento que te acompaña dentro del app.</p>
         </details>
         <details>
           <summary>¿Qué hago si no recibí el correo de compra?</summary>
@@ -277,10 +276,5 @@
   </footer>
 </div>
 
-<script>
-  var plans={go:'Gelatino Go',plus:'Gelatino Plus',pro:'Gelatino Pro'};
-  var selected=new URLSearchParams(window.location.search).get('plan');
-  if(plans[selected])document.getElementById('purchased-plan').textContent=plans[selected]+' · Suscripción mensual activa';
-</script>
 </body>
 </html>
