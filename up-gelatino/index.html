@@ -8,6 +8,10 @@
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/webp" href="img/logo-icon.webp">
 
+<!-- Digistore24 1-click upsell: reescreve os links answer/yes e answer/no com o session id -->
+<script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
+<script>digistoreUpsell()</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -280,6 +284,8 @@
   .final-box h2{font-size:clamp(31px,5vw,50px)}
   .final-box p{max-width:590px;margin:12px auto 24px;color:rgba(255,255,255,.92);font-size:17px}
   .final-box .cta{background:#fff;color:var(--rose-deep);box-shadow:0 12px 26px rgba(93,19,39,.20)}
+  .decline{display:block;margin-top:16px;font-size:15px;color:var(--muted);text-decoration:underline;text-align:center}
+  .final-box .decline{color:rgba(255,255,255,.75)}
 
   footer{border-top:1px solid var(--border);padding:34px 0 45px;background:#fff}
   .footer-inner{text-align:center}
@@ -577,19 +583,20 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Historial de conversaciones guardado</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Se activa directamente en tu app</span></li>
         </ul>
-        <a class="cta" href="https://gelatin-app.vercel.app/consultas">
+        <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light">
           Suscribirme ahora
           <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </a>
+        <a class="decline" href="https://www.checkout-ds24.com/answer/no">No, gracias.</a>
       </div>
 
       <div class="checkout-panel reveal">
         <div class="checkout-trust">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>Pago seguro dentro del app</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>Pago seguro procesado por Digistore24</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.34-5.66M20 4v6h-6"/></svg>60 días de garantía</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2v4M18 2v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>Renovación mensual clara</span>
         </div>
-        <p class="pricing-note">El cargo se realiza mensualmente en dólares estadounidenses. Puedes cancelar en cualquier momento desde Perfil → Pagos.</p>
+        <p class="pricing-note">El cargo se realiza mensualmente en dólares estadounidenses a través de Digistore24. Puedes cancelar en cualquier momento desde tu cuenta de Digistore24 o escribiendo a nuestro soporte.</p>
       </div>
     </div>
   </section>
@@ -637,7 +644,7 @@
         </details>
         <details>
           <summary>¿Cómo cancelo la suscripción?</summary>
-          <p>Puedes cancelarla en cualquier momento desde <strong>Perfil → Pagos</strong> dentro del app, o escribiendo a nuestro soporte. Conservas el acceso hasta el final del período ya pagado.</p>
+          <p>Puedes cancelarla en cualquier momento desde tu cuenta de <strong>Digistore24</strong> o escribiendo a nuestro soporte. Conservas el acceso hasta el final del período ya pagado.</p>
         </details>
         <details>
           <summary>¿Qué pasa si no me convence?</summary>
@@ -652,7 +659,8 @@
       <img src="img/gelatino.png" alt="" width="122" height="122">
       <h2>Tu siguiente pregunta no tiene que quedarse para después.</h2>
       <p>Suscríbete a Gelatino y continúa tu protocolo con recetas adaptadas y conversaciones por texto, foto o audio.</p>
-      <a class="cta" href="https://gelatin-app.vercel.app/consultas">Suscribirme ahora</a>
+      <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light">Suscribirme ahora</a>
+      <a class="decline" href="https://www.checkout-ds24.com/answer/no">No, gracias.</a>
     </div>
   </div>
 </main>
