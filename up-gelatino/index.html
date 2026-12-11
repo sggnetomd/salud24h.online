@@ -284,6 +284,8 @@
   .final-box h2{font-size:clamp(31px,5vw,50px)}
   .final-box p{max-width:590px;margin:12px auto 24px;color:rgba(255,255,255,.92);font-size:17px}
   .final-box .cta{background:#fff;color:var(--rose-deep);box-shadow:0 12px 26px rgba(93,19,39,.20)}
+  .purchase-price{margin:10px 0 0;color:var(--text);font-size:15px;font-weight:700;text-align:center}
+  .final-box .purchase-price{margin:10px auto 0;color:#fff;font-size:15px}
   .decline{display:block;margin-top:16px;font-size:15px;color:var(--muted);text-decoration:underline;text-align:center}
   .final-box .decline{color:rgba(255,255,255,.75)}
 
@@ -361,7 +363,7 @@
       <img src="img/logo-icon.webp" alt="" width="42" height="42">
       <strong>Gelatino</strong>
     </a>
-    <a class="nav-cta" href="#plan">Suscribirme</a>
+    <a class="nav-cta" href="#plan">Ver oferta</a>
   </div>
 </header>
 
@@ -374,7 +376,7 @@
         <p class="hero-copy">Habla con Gelatino por texto, foto o audio para resolver dudas, adaptar recetas a lo que tengas en casa y entender cada paso de tu protocolo — sin salir de la aplicación.</p>
         <div class="hero-actions">
           <a class="cta" href="#plan">
-            Empezar con Gelatino
+            Ver precio y condiciones
             <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </a>
           <a class="cta secondary" href="#como-funciona">Ver cómo funciona</a>
@@ -573,7 +575,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="m3 5 4.5 4L12 3l4.5 6L21 5l-2 14H5L3 5Z"/></svg>
         </div>
         <h3>Gelatino</h3>
-        <p class="plan-sub">Conversaciones ilimitadas con texto, foto y audio. Recetas adaptadas a tus ingredientes. Todo dentro de tu app.</p>
+        <p class="plan-sub">Conversaciones por texto, foto y audio. Recetas adaptadas a tus ingredientes. Todo dentro de tu app.</p>
         <div class="price"><sup>US$</sup>17 <small>/ mes</small></div>
         <span class="daily-equivalent">Equivale a aprox. US$0,57 al día</span>
         <ul class="plan-list">
@@ -583,10 +585,11 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Historial de conversaciones guardado</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Se activa directamente en tu app</span></li>
         </ul>
-        <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light">
-          Suscribirme ahora
+        <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light" aria-describedby="price-plan">
+          Agregar a mi pedido
           <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </a>
+        <p class="purchase-price" id="price-plan">US$ 17 al mes. Renovación automática hasta que canceles.</p>
         <a class="decline" href="https://www.checkout-ds24.com/answer/no">No, gracias.</a>
       </div>
 
@@ -608,8 +611,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
         </div>
         <div>
-          <h3>60 días para probarlo con tranquilidad.</h3>
-          <p>Tu suscripción está cubierta por una garantía incondicional de 60 días. Si decides que Gelatino no es para ti, puedes solicitar el reembolso dentro de ese período.</p>
+          <h3>Garantía de devolución de 60 días, sin preguntas.</h3>
+          <p lang="en">60 day money back guarantee, no questions asked</p>
+          <p>Si decides que Gelatino no es para ti, puedes solicitar el reembolso dentro de ese período.</p>
         </div>
       </div>
     </div>
@@ -648,7 +652,7 @@
         </details>
         <details>
           <summary>¿Qué pasa si no me convence?</summary>
-          <p>Tienes 60 días de garantía incondicional. Si decides que Gelatino no es para ti, puedes solicitar el reembolso completo dentro de ese período escribiendo a nuestro soporte.</p>
+          <p>Tienes una garantía de devolución de 60 días, sin preguntas. Puedes solicitar el reembolso completo dentro de ese período escribiendo a nuestro soporte.</p>
         </details>
       </div>
     </div>
@@ -659,7 +663,8 @@
       <img src="img/gelatino.png" alt="" width="122" height="122">
       <h2>Tu siguiente pregunta no tiene que quedarse para después.</h2>
       <p>Suscríbete a Gelatino y continúa tu protocolo con recetas adaptadas y conversaciones por texto, foto o audio.</p>
-      <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light">Suscribirme ahora</a>
+      <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light" aria-describedby="price-final">Agregar a mi pedido</a>
+      <p class="purchase-price" id="price-final">US$ 17 al mes. Renovación automática hasta que canceles.</p>
       <a class="decline" href="https://www.checkout-ds24.com/answer/no">No, gracias.</a>
     </div>
   </div>

@@ -192,6 +192,7 @@
     text-align:center;padding:40px 0 24px;
   }
   .final p{font-size:15px;color:var(--muted);margin-top:12px}
+  .purchase-price,.final .purchase-price{margin-top:10px;color:var(--body);font-size:15px;font-weight:700;text-align:center}
   .decline{display:block;margin-top:16px;font-size:15px;color:var(--muted);text-decoration:underline;text-align:center}
 
   /* ── Footer ── */
@@ -232,10 +233,11 @@
           <span class="price-big"><sup>US$</sup>1</span>
         </div>
         <p class="then">Después de 14 días: <strong>US$17 / mes</strong>. Cancelas cuando quieras.</p>
-        <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light">
-          Probar por US$1
+        <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light" aria-describedby="price-trial">
+          Comprar prueba por US$ 1
           <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </a>
+        <p class="purchase-price" id="price-trial">US$ 1 hoy por 14 días. Después, US$ 17 al mes automáticamente si no cancelas.</p>
         <a class="decline" href="https://www.checkout-ds24.com/answer/no">No, gracias.</a>
       </div>
     </div>
@@ -297,8 +299,9 @@
     <div class="container">
       <div class="guarantee reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
-        <h3>Sin riesgo.</h3>
-        <p>Si en los primeros 14 días no te convence, cancelas desde la app y no se cobra nada más. Y si sigues y luego cambias de opinión, tienes 60 días de garantía sobre tu suscripción.</p>
+        <h3>Garantía de devolución de 60 días, sin preguntas.</h3>
+        <p lang="en">60 day money back guarantee, no questions asked</p>
+        <p>Si cancelas la prueba en tu cuenta de Digistore24 durante los primeros 14 días, no tendrás cargos adicionales.</p>
       </div>
     </div>
   </section>
@@ -313,7 +316,7 @@
         </details>
         <details>
           <summary>¿Recibo lo mismo que con la suscripción completa?</summary>
-          <p>Sí, exactamente lo mismo. Texto, foto, audio, recetas adaptadas, historial guardado — sin limitaciones durante tu prueba.</p>
+          <p>Sí. Durante la prueba tienes acceso a las mismas funciones: texto, foto, audio, recetas adaptadas e historial de conversaciones.</p>
         </details>
         <details>
           <summary>¿Cómo cancelo si no me convence?</summary>
@@ -329,12 +332,12 @@
 
   <section class="final">
     <div class="container reveal">
-      <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light">
-        Probar Gelatino por US$1
+      <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light" aria-describedby="price-final">
+        Comprar prueba por US$ 1
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </a>
+      <p class="purchase-price" id="price-final">US$ 1 hoy por 14 días. Después, US$ 17 al mes automáticamente si no cancelas.</p>
       <a class="decline" href="https://www.checkout-ds24.com/answer/no">No, gracias.</a>
-      <p>US$1 por 14 días. Después US$17/mes. Cancelas cuando quieras.</p>
     </div>
   </section>
 </main>
