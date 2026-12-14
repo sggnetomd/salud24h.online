@@ -6,368 +6,386 @@
 <title>Gelatin App — Recetas, hábitos y protocolo de 30 días</title>
 <meta name="description" content="Gelatin App es una aplicación web de contenido educativo: recetas y guías de hábitos de alimentación en un protocolo guiado de 30 días. Material informativo — no es asesoramiento médico.">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FFF8F3">
 <link rel="icon" type="image/webp" href="img/logo-icon.webp">
+<script>document.documentElement.classList.add('js')</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://scripts.converteai.net">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
 <!-- Digistore24 promocode -->
 <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
 <script type="text/javascript">
 digistorePromocode( { "product_id": 705969, "adjust_domain": true } );
 </script>
+
 <style>
   :root{
-    --rose:#E84070; --coral:#E8634A; --amber:#F5A623; --green:#52C97F;
-    --cream:#FFF8F3; --card:#FEF0E7; --text:#2D1B1B; --muted:#9B8B8A; --border:#F0DDD4;
-    --grad-cta:linear-gradient(135deg,#E8634A 0%,#E84070 100%);
-    --grad-hero:linear-gradient(150deg,#F5A623 0%,#E84070 58%,#C22D60 100%);
-    --grad-soft:linear-gradient(160deg,#FFF1E8 0%,#FFE6EC 100%);
-    --sh-sm:0 2px 8px rgba(45,27,27,.08); --sh-md:0 8px 24px rgba(45,27,27,.12);
-    --sh-btn:0 8px 22px rgba(232,64,112,.36);
+    --cream:#FFF8F3; --surface:#FFFFFF; --card:#FEF0E7; --tint:#FFF1F4;
+    --text:#2D1B1B; --muted:#7A6563; --soft:#9B8B8A; --border:#F0DDD4;
+    --rose:#E84070; --ink:#C22D60; --green:#2F9E63; --green-bg:#EAF7EF;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',sans-serif;
+    --sh-card:0 1px 2px rgba(45,27,27,.04),0 14px 34px -18px rgba(45,27,27,.16);
     --ease:cubic-bezier(.22,1,.36,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{font-family:'Nunito',ui-rounded,system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{font-family:var(--sans);background:var(--cream);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{max-width:100%;height:auto;display:block}
-  .wrap{max-width:480px;margin:0 auto;padding:0 20px 56px;position:relative}
-  .wrap-wide{max-width:860px;margin:0 auto;padding:0 20px}
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.device-img{animation:none!important}}
+  a{color:inherit}
+  .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-  .brand{text-align:center;padding:20px 0 4px}
-  .brand img{width:92px;margin:0 auto}
+  .container{max-width:560px;margin:0 auto;padding:0 20px}
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-  /* HERO — split layout */
-  .hero{position:relative;background:var(--grad-hero);border-radius:28px;padding:36px 32px 32px;color:#fff;overflow:hidden;box-shadow:0 20px 50px -16px rgba(194,45,96,.45)}
-  .hero::before{content:'';position:absolute;top:-80px;right:-60px;width:220px;height:220px;background:rgba(255,255,255,.10);border-radius:50%}
-  .hero::after{content:'';position:absolute;bottom:-60px;left:-50px;width:160px;height:160px;background:rgba(255,255,255,.07);border-radius:50%}
-  .hero>*{position:relative;z-index:1}
-  .hero-top{text-align:center;margin-bottom:24px}
-  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:7px 15px;border-radius:999px;margin-bottom:15px}
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 2.2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-  .hero h1{font-size:30px;font-weight:900;line-height:1.12;letter-spacing:-.5px;margin-bottom:11px}
-  .hero .deck{font-size:15px;font-weight:600;color:rgba(255,255,255,.92);line-height:1.5;max-width:48ch;margin:0 auto}
+  /* ── TOP BAR ── */
+  .topbar{padding:18px 0 6px}
+  .topbar .container{display:flex;align-items:center;justify-content:center;gap:10px}
+  .topbar img{width:34px;height:34px;border-radius:10px;background:#fff;border:1px solid var(--border);padding:2px}
+  h1,h2,h3{text-wrap:balance}
+  .topbar span{font-size:17px;font-weight:800;letter-spacing:-.2px}
 
-  /* split row */
-  .hero-split{display:flex;gap:28px;align-items:center}
-  .hero-vsl{flex:1.2;min-width:0}
-  .hero-device{flex:0.8;display:flex;justify-content:center;align-items:center}
-  .vsl-frame{border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35);background:#000}
-  .device-img{width:100%;max-width:240px;height:auto;display:block;filter:drop-shadow(0 20px 36px rgba(45,27,27,.40));animation:floatY 6.5s ease-in-out infinite}
-  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  /* ── HERO ── */
+  .hero{position:relative;padding:22px 0 30px;text-align:center;background:radial-gradient(110% 55% at 50% 0%,#FFE4EC 0%,rgba(255,228,236,0) 70%)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink);box-shadow:0 1px 2px rgba(45,27,27,.04)}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px rgba(232,64,112,.15)}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:31px;line-height:1.14;letter-spacing:-.4px;margin:18px auto 12px;max-width:20ch}
+  .hero h1 em{font-style:italic;color:var(--ink)}
+  .lede{font-size:16px;color:var(--muted);max-width:40ch;margin:0 auto}
 
-  .hero-bottom{text-align:center;margin-top:24px}
-  .trust{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
-  .trust .t{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:6px 11px;border-radius:999px}
-  .trust .t svg{width:13px;height:13px}
+  .vsl{width:100%;max-width:340px;margin:26px auto 26px;padding:7px;background:var(--surface);border:1px solid var(--border);border-radius:30px;box-shadow:0 2px 4px rgba(45,27,27,.04),0 34px 60px -30px rgba(194,45,96,.45)}
+  .vsl-in{border-radius:23px;overflow:hidden;background:#140f0f}
+  .vsl vturb-smartplayer{display:block;width:100%}
 
-  @media(max-width:680px){
-    .hero{padding:28px 20px 26px}
-    .hero-split{flex-direction:column;gap:20px}
-    .hero-device{order:-1}
-    .device-img{max-width:180px}
-    .hero h1{font-size:26px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:400px;min-height:60px;margin:0 auto;padding:16px 24px;border-radius:999px;background:linear-gradient(180deg,#D23C6E 0%,#C22D60 100%);color:#fff;text-decoration:none;font-size:18px;font-weight:900;letter-spacing:.1px;white-space:nowrap;box-shadow:0 16px 30px -14px rgba(194,45,96,.7),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 20px 34px -14px rgba(194,45,96,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+  .btn:focus-visible{outline:3px solid rgba(194,45,96,.35);outline-offset:3px}
+  .btn .ic{width:19px;height:19px;stroke-width:2.4}
+  .btn-note{margin-top:12px;font-size:13px;color:var(--soft)}
+  .offer .btn,.final .btn{font-size:17px;padding-inline:16px}
+  .offer .btn .ic,.final .btn .ic{display:none}
+  @media(min-width:480px){.offer .btn .ic,.final .btn .ic{display:block}}
+  @media(max-width:379px){.btn,.offer .btn,.final .btn{font-size:16px;padding-inline:14px}.hero .btn .ic{display:none}}
+
+  .badges{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px auto 0;max-width:440px}
+  .badges li{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:800;color:#5A4442}
+  .badges .ic{width:16px;height:16px;color:var(--ink)}
+  .badges li.ok .ic{color:var(--green)}
+
+  /* ── SECTION HEADINGS ── */
+  section{position:relative}
+  .sec{padding:56px 0 0}
+  .sec-h{text-align:center;margin-bottom:26px}
+  .kicker{display:block;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink)}
+  .sec-h h2{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.16;letter-spacing:-.3px;margin-top:10px}
+  .sec-h p{font-size:15.5px;color:var(--muted);margin:10px auto 0;max-width:42ch}
+
+  /* ── APP POR DENTRO ── */
+  .app-sec{padding:44px 0 8px;background:linear-gradient(180deg,rgba(255,241,244,0) 0%,#FFF1F4 18%,#FFF1F4 82%,rgba(255,241,244,0) 100%)}
+  .phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16vw 30px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .phones::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 68vw;max-width:290px;scroll-snap-align:center;margin:0}
+  .phone{position:relative;padding:8px;border-radius:44px;background:#1E1716;box-shadow:0 0 0 1.5px #E9D9CF,0 30px 50px -26px rgba(45,27,27,.55),inset 0 0 0 1px rgba(255,255,255,.07)}
+  .screen{border-radius:36px;overflow:hidden;background:var(--cream)}
+  .sbar{display:block;width:100%;aspect-ratio:390/44;background:var(--cream)}
+  .sbar.white{background:#fff}
+  .screen img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+  .shot figcaption{text-align:center;padding:16px 6px 0}
+  .shot figcaption b{display:block;font-size:15.5px;font-weight:800}
+  .shot figcaption span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .swipe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--soft);margin-top:-6px}
+  .swipe .ic{width:15px;height:15px}
+  @media(min-width:900px){
+    .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1080px;margin:0 auto;padding:10px 24px 60px;overflow:visible}
+    .shot{max-width:none}
+    .shot:nth-child(even){transform:translateY(36px)}
+    .swipe{display:none}
   }
 
-  /* CTA */
-  .cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:15px 20px;background:var(--grad-cta);color:#fff;font-size:17px;font-weight:900;text-align:center;border-radius:999px;text-decoration:none;box-shadow:var(--sh-btn);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
-  .cta:hover{transform:translateY(-2px)}
-  .cta-note{font-size:12.5px;color:var(--muted);margin-top:13px;line-height:1.5}
+  /* ── CARDS ── */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--sh-card)}
 
-  /* TRUST BAR */
-  .trustbar{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:18px;overflow:hidden;margin-top:16px;box-shadow:var(--sh-sm)}
-  .trustbar .tb{background:#fff;padding:16px 12px;text-align:center}
-  .trustbar .tb svg{width:22px;height:22px;color:var(--rose);margin:0 auto 6px}
-  .trustbar .tb b{display:block;font-size:13px;font-weight:800;color:var(--text)}
-  .trustbar .tb span{font-size:11px;color:var(--muted)}
+  .steps{display:grid;gap:12px}
+  .step{display:flex;gap:16px;align-items:flex-start;padding:18px 18px}
+  .step-n{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--ink);font-family:var(--serif);font-size:20px;font-weight:700}
+  .step h3{font-size:16px;font-weight:800;line-height:1.3}
+  .step p{font-size:14px;color:var(--muted);margin-top:3px}
 
-  /* SECTION TITLE */
-  .sec-h{text-align:center;margin:40px 0 4px}
-  .sec-h .k{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;color:var(--rose)}
-  .sec-h h2{font-size:25px;font-weight:900;color:var(--text);line-height:1.18;letter-spacing:-.3px;margin-top:7px}
-  .sec-h p{font-size:14.5px;color:#6b5b59;line-height:1.6;margin-top:9px}
+  .feats{padding:6px 20px}
+  .feat{display:flex;gap:14px;align-items:flex-start;padding:16px 0}
+  .feat+.feat{border-top:1px solid #F6E9E2}
+  .feat-ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--ink)}
+  .feat h3{font-size:15.5px;font-weight:800;line-height:1.3}
+  .feat p{font-size:13.8px;color:var(--muted);margin-top:2px}
 
-  .card{background:#fff;border-radius:20px;padding:22px;box-shadow:var(--sh-sm);margin-top:16px}
-  .card p{font-size:14.5px;color:#6b5b59;line-height:1.6}
-  .card p+p{margin-top:12px}
+  .who{display:grid;gap:12px}
+  @media(min-width:520px){.who{grid-template-columns:1fr 1fr}}
+  .who .card{padding:18px}
+  .who h3{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;margin-bottom:10px}
+  .who ul{list-style:none;display:grid;gap:9px}
+  .who li{display:flex;gap:9px;font-size:13.8px;color:#5A4442;line-height:1.45}
+  .who li .ic{width:17px;height:17px;margin-top:2px}
+  .who .yes h3,.who .yes .ic{color:var(--green)}
+  .who .no h3,.who .no .ic{color:var(--soft)}
 
-  /* PAIN LIST */
-  .pains{margin-top:18px;display:grid;gap:11px}
-  .pain{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--sh-sm)}
-  .pain .pic{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--grad-soft);display:flex;align-items:center;justify-content:center;font-size:18px}
-  .pain p{font-size:14px;color:var(--text);font-weight:600;line-height:1.45;margin:0}
+  /* ── OFFER ── */
+  .offer{padding:28px 20px 24px;text-align:center;border:1.5px solid #F2C9D5;background:linear-gradient(180deg,#FFFFFF 0%,#FFFAFB 100%)}
+  .offer-tag{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:11.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+  .price{font-family:var(--serif);font-size:54px;font-weight:700;line-height:1;margin:16px 0 6px;letter-spacing:-1px}
+  .price small{font-family:var(--sans);font-size:18px;font-weight:800;vertical-align:top;margin-right:4px;position:relative;top:9px}
+  .price-sub{font-size:14px;color:var(--muted)}
+  .offer ul{list-style:none;text-align:left;display:grid;gap:11px;margin:22px 0;padding:20px 0;border-top:1px solid #F6E9E2;border-bottom:1px solid #F6E9E2}
+  .offer li{display:flex;gap:10px;font-size:14.5px;color:#4A3735}
+  .offer li .ic{width:19px;height:19px;color:var(--green);margin-top:1px}
 
-  /* FEATURES */
-  .feats{display:grid;gap:12px;margin-top:18px}
-  .feat{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:16px;padding:15px 16px;box-shadow:var(--sh-sm);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-  .feat:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
-  .feat .f-ic{flex-shrink:0;width:44px;height:44px;border-radius:13px;background:var(--grad-soft);display:flex;align-items:center;justify-content:center;font-size:22px}
-  .feat h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:3px;line-height:1.25}
-  .feat p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+  .guarantee{display:flex;gap:16px;align-items:flex-start;padding:20px;margin-top:14px;background:var(--green-bg);border:1px solid #CDEBD8;border-radius:24px}
+  .g-ic{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#fff;color:var(--green);box-shadow:0 6px 16px -8px rgba(47,158,99,.45)}
+  .g-ic .ic{width:24px;height:24px}
+  .guarantee h3{font-size:16px;font-weight:900;color:#1F6E45}
+  .guarantee p{font-size:13.8px;color:#2E6B4B;margin-top:4px;line-height:1.55}
+  .guarantee a{font-weight:800;color:#1F6E45}
 
-  /* STEPS */
-  .steps{margin-top:18px}
-  .step{display:flex;gap:15px;align-items:flex-start;background:#fff;border-radius:16px;padding:16px;box-shadow:var(--sh-sm)}
-  .step+.step{margin-top:11px}
-  .step-n{width:38px;height:38px;background:var(--grad-cta);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;box-shadow:0 4px 10px rgba(232,64,112,.3)}
-  .step-c h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:3px}
-  .step-c p{font-size:13.5px;color:var(--muted);line-height:1.5}
-
-  /* WHO (sí/no) */
-  .who{margin-top:18px;display:grid;gap:14px}
-  @media(min-width:560px){.who{grid-template-columns:1fr 1fr}}
-  .who-col{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--sh-sm)}
-  .who-col h4{font-size:14px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-  .who-col.yes h4{color:#1F7A48}.who-col.no h4{color:var(--muted)}
-  .who-col ul{list-style:none;display:grid;gap:9px}
-  .who-col li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#5a4a48;line-height:1.45}
-  .who-col li svg{flex-shrink:0;width:17px;height:17px;margin-top:1px}
-  .who-col.yes li svg{color:var(--green)}.who-col.no li svg{color:var(--muted)}
-
-  /* COMPARE */
-  .compare{margin-top:18px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--sh-sm)}
-  .crow{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;align-items:stretch}
-  .crow+.crow{border-top:1px solid var(--border)}
-  .crow.head{background:var(--card)}
-  .cell{padding:12px 8px;font-size:12px;color:var(--text);text-align:center;display:flex;align-items:center;justify-content:center}
-  .cell.feat{justify-content:flex-start;text-align:left;font-weight:700;font-size:12.5px}
-  .crow.head .cell{font-weight:800;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
-  .crow.head .cell.us{color:var(--rose)}
-  .cell.us{background:var(--grad-soft);font-weight:800}
-  .cell .y{color:var(--green);font-weight:900}.cell .n{color:var(--muted);opacity:.6}
-
-  /* PRICE */
-  .price{position:relative;background:#fff;border:2px solid var(--rose);border-radius:24px;padding:28px 22px 24px;text-align:center;box-shadow:var(--sh-md);margin-top:20px;overflow:hidden}
-  .price::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:var(--grad-soft);border-radius:50%;opacity:.7}
-  .price>*{position:relative;z-index:1}
-  .price .p-name{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--rose);margin-bottom:10px}
-  .price .p-val{font-size:46px;font-weight:900;color:var(--text);line-height:1;letter-spacing:-1px}
-  .price .p-model{font-size:13.5px;color:var(--muted);margin-top:9px}
-  .price .p-feat{list-style:none;text-align:left;display:grid;gap:9px;margin:20px 0;padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-  .price .p-feat li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#5a4a48}
-  .price .p-feat li svg{flex-shrink:0;width:18px;height:18px;color:var(--green);margin-top:1px}
-
-  /* GUARANTEE */
-  .guarantee{display:flex;align-items:center;gap:14px;background:rgba(82,201,127,.10);border:1.5px solid rgba(82,201,127,.35);border-radius:18px;padding:18px;margin-top:16px}
-  .guarantee .g-ic{width:50px;height:50px;flex-shrink:0}
-  .guarantee h4{font-size:15px;font-weight:800;color:#1F7A48;margin-bottom:3px}
-  .guarantee p{font-size:13px;color:#3d7a57;line-height:1.5}
-
-  /* DISCLAIMER */
-  .disclaimer{background:#FBF4EF;border:1px solid var(--border);border-radius:16px;padding:17px 18px;margin-top:16px}
-  .disclaimer h4{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:7px}
-  .disclaimer p{font-size:12.5px;color:#8a7a78;line-height:1.55}
-
-  /* FAQ */
-  .faqs{margin-top:16px;background:#fff;border-radius:20px;padding:6px 20px;box-shadow:var(--sh-sm)}
-  .faq{border-bottom:1px solid var(--border);padding:16px 0}
+  /* ── FAQ ── */
+  .faqs{padding:4px 20px}
+  .faq{border-bottom:1px solid #F6E9E2}
   .faq:last-child{border-bottom:none}
-  .faq-q{font-size:14.5px;font-weight:800;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none}
-  .faq-q::-webkit-details-marker{display:none}
-  .faq-q .tg{width:25px;height:25px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s var(--ease);font-size:16px;color:var(--rose);font-weight:800}
-  .faq[open] .faq-q .tg{transform:rotate(45deg)}
-  .faq-a{font-size:13.5px;color:var(--muted);line-height:1.6;padding-top:11px}
-  .faq-a strong{color:#6b5b59}.faq-a a{color:var(--rose);font-weight:700;text-decoration:none}
+  .faq summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0;font-size:15px;font-weight:800;cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pm{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--ink);transition:transform .25s var(--ease)}
+  .faq summary .pm .ic{width:15px;height:15px;stroke-width:2.6}
+  .faq[open] summary .pm{transform:rotate(45deg)}
+  .faq-a{font-size:14px;color:var(--muted);padding:0 0 17px;line-height:1.6}
+  .faq-a strong{color:#4A3735}
+  .faq-a a{color:var(--ink);font-weight:800;text-decoration:none}
 
-  /* CTA BAND */
-  .band{margin-top:40px;background:var(--grad-hero);border-radius:24px;padding:34px 24px;text-align:center;color:#fff;box-shadow:0 18px 44px -16px rgba(194,45,96,.45)}
-  .band h2{font-size:24px;font-weight:900;line-height:1.18;margin-bottom:10px}
-  .band p{font-size:14.5px;color:rgba(255,255,255,.92);margin-bottom:20px;line-height:1.5}
-  .band .cta{background:#fff;color:var(--rose)}
+  .disclaimer{margin-top:14px;padding:18px 20px;border-radius:20px;background:#FBF3EE;border:1px solid var(--border)}
+  .disclaimer h3{font-size:11.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+  .disclaimer p{font-size:12.8px;color:#8A7674;line-height:1.6}
 
-  /* SUPPORT + FOOTER */
-  .support{background:var(--card);border-radius:20px;padding:24px 20px;text-align:center;margin-top:16px}
-  .support .s-emoji{font-size:32px;margin-bottom:8px}
-  .support h4{font-size:16px;font-weight:800;color:var(--text);margin-bottom:5px}
-  .support p{font-size:13.5px;color:var(--muted);margin-bottom:15px;line-height:1.5}
-  .support a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--border);border-radius:999px;padding:12px 20px;font-size:14px;font-weight:800;color:var(--rose);text-decoration:none}
-  .support a svg{width:16px;height:16px}
-  .foot{text-align:center;padding:26px 8px 0}
-  .foot p{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
-  .foot-links a{color:var(--rose);font-weight:800;text-decoration:none}
+  /* ── FINAL CTA ── */
+  .final{margin-top:56px;padding:38px 20px 32px;border-radius:30px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#4A2A2E 0%,#2D1B1B 70%);box-shadow:0 30px 60px -30px rgba(45,27,27,.6);overflow:hidden}
+  .final h2{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.18;letter-spacing:-.3px}
+  .final p{font-size:15px;color:rgba(255,255,255,.78);margin:10px auto 22px;max-width:34ch}
+  .final .btn{background:linear-gradient(180deg,#E8507F 0%,#D23C6E 100%)}
+  .final .btn-note{color:rgba(255,255,255,.6)}
+
+  /* ── SUPPORT + FOOTER ── */
+  .support{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:14px;padding:24px 20px}
+  .support img{flex:none;width:72px;height:72px}
+  .support h3{font-size:16.5px;font-weight:900}
+  .support p{font-size:13.8px;color:var(--muted);margin-top:3px}
+  .support a{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:var(--cream);font-size:13.5px;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}
+  @media(min-width:520px){.support{flex-direction:row;text-align:left;gap:18px}}
+  .support a .ic{width:16px;height:16px}
+  footer{padding:30px 0 48px;text-align:center}
+  footer p{font-size:12.5px;color:var(--soft);line-height:1.65;margin-top:10px}
+  .foot-links a{color:var(--ink);font-weight:800;text-decoration:none}
+  footer a{color:var(--ink)}
+
+  @media(min-width:640px){
+    .hero{padding-top:30px}
+    .hero h1{font-size:42px}
+    .lede{font-size:17px}
+    .sec-h h2{font-size:34px}
+    .final h2{font-size:32px}
+  }
 </style>
 </head>
 <body>
 
-<div class="wrap-wide">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="sbar" viewBox="0 0 390 44">
+    <text x="42" y="29" font-family="-apple-system,'SF Pro Text','Segoe UI',Nunito,sans-serif" font-size="15.5" font-weight="700" fill="#1A1414">9:41</text>
+    <rect x="137" y="9" width="116" height="30" rx="15" fill="#0B0909"/>
+    <g fill="#1A1414"><rect x="284" y="21" width="3.2" height="6" rx="1"/><rect x="289" y="18" width="3.2" height="9" rx="1"/><rect x="294" y="15" width="3.2" height="12" rx="1"/><rect x="299" y="12" width="3.2" height="15" rx="1"/></g>
+    <g fill="none" stroke="#1A1414" stroke-width="2.2" stroke-linecap="round"><path d="M309.5 17.5a12 12 0 0 1 16 0"/><path d="M312.5 21a7.5 7.5 0 0 1 10 0"/></g>
+    <circle cx="317.5" cy="25" r="1.9" fill="#1A1414"/>
+    <rect x="334" y="13" width="25" height="13" rx="4" fill="none" stroke="#1A1414" stroke-opacity=".38"/>
+    <rect x="336" y="15" width="19" height="9" rx="2.4" fill="#1A1414"/>
+    <rect x="360.5" y="17.5" width="2" height="4.5" rx="1" fill="#1A1414" fill-opacity=".4"/>
+  </symbol>
+</svg>
 
-  <!-- BRAND -->
-  <div class="brand"><img src="img/logo.webp" alt="Gelatin App" width="92" height="92"></div>
+<header class="topbar">
+  <div class="container"><img src="img/logo-icon.webp" alt="" width="34" height="34"><span>Gelatin App</span></div>
+</header>
 
-  <!-- ═══ HERO ═══ -->
-  <div class="hero reveal in">
-    <div class="hero-top">
-      <span class="eyebrow"><span class="dot"></span>Aplicación web · Acceso digital</span>
-      <h1>Tu protocolo de 30 días, en una sola app.</h1>
-      <div class="deck">Recetas, hábitos y guías en un plan diario simple de seguir — paso a paso, sin complicaciones.</div>
-    </div>
+<!-- ═══ 1 · VSL + HEADLINE ═══ -->
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow"><i></i>Protocolo guiado de 30 días</span>
+    <h1>La receta de gelatina y tu rutina de 30 días, <em>en una sola app</em></h1>
+    <p class="lede">Mira el video: te mostramos la receta y cómo la app te acompaña, paso a paso, cada día.</p>
 
-    <div class="hero-split">
-      <div class="hero-vsl">
-        <div class="vsl-frame">
-          <vturb-smartplayer id="vid-6b10bc4e162f3a4ffd626632" style="display:block;width:100%;">
-            <div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.77777777777777% 0 0;z-index:0;background-color:black;"></div>
-          </vturb-smartplayer>
-        </div>
-      </div>
-      <div class="hero-device">
-        <img class="device-img" src="img/app-iphone-3.png" alt="Gelatin App en un iPhone" width="501" height="891">
-      </div>
-    </div>
-
-    <div class="hero-bottom">
-      <a href="https://www.checkout-ds24.com/product/705969" class="cta">Obtener acceso — US$ 27</a>
-      <div class="trust">
-        <span class="t"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>Acceso inmediato</span>
-        <span class="t"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>60 días de garantía</span>
+    <div class="vsl">
+      <div class="vsl-in">
+        <vturb-smartplayer id="vid-6b10bc4e162f3a4ffd626632" style="display:block;margin:0 auto;width:100%;">
+          <div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.77777777777777% 0 0;z-index:0;background-color:black;"></div>
+        </vturb-smartplayer>
       </div>
     </div>
+
+    <!-- ═══ 2 · BOTÃO + SELOS ═══ -->
+    <a href="https://www.checkout-ds24.com/product/705969" class="btn">Quiero mi acceso — US$ 27<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <ul class="badges">
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Acceso inmediato</li>
+      <li class="ok"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Garantía de 60 días</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pago seguro · Digistore24</li>
+    </ul>
+    <p class="btn-note">Pago único · sin suscripción · funciona en el navegador</p>
   </div>
+</section>
 
-</div>
-
-<div class="wrap">
-
-  <!-- ═══ TRUST BAR ═══ -->
-  <div class="trustbar reveal">
-    <div class="tb"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><b>Acceso inmediato</b><span>justo tras la compra</span></div>
-    <div class="tb"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2a4 4 0 014-4h.5M5 4h14a1 1 0 011 1v3a5 5 0 01-5 5H9a5 5 0 01-5-5V5a1 1 0 011-1z"/></svg><b>En el navegador</b><span>cualquier dispositivo</span></div>
-    <div class="tb"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><b>60 días de garantía</b><span>sin preguntas</span></div>
-    <div class="tb"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25v13M12 6.25C10.8 5.48 9.2 5 7.5 5S4.2 5.48 3 6.25v13C4.2 18.48 5.8 18 7.5 18s3.3.48 4.5 1.25m0-13C13.2 5.48 14.8 5 16.5 5c1.7 0 3.3.48 4.5 1.25v13C19.8 18.48 18.2 18 16.5 18c-1.7 0-3.3.48-4.5 1.25"/></svg><b>Contenido educativo</b><span>recetas y guías</span></div>
+<!-- ═══ 3 · A APP POR DENTRO ═══ -->
+<section class="app-sec" aria-labelledby="app-title">
+  <div class="container">
+    <div class="sec-h reveal">
+      <span class="kicker">La app por dentro</span>
+      <h2 id="app-title">Así es tu día con Gelatin App</h2>
+      <p>Pantallas reales de la app. Abres, ves qué te toca hoy y sigues tu protocolo sin pensar.</p>
+    </div>
   </div>
-
-  <!-- ═══ DOR / PROBLEMA ═══ -->
-  <div class="sec-h reveal"><span class="k">El problema</span><h2>Empezar es fácil. Sostenerlo, no tanto.</h2><p>La mayoría no se queda sin información — se queda sin orden y sin constancia. Esto suele sonar familiar:</p></div>
-  <div class="pains">
-    <div class="pain reveal"><div class="pic">🔍</div><p>Recetas dispersas por todos lados, sin saber por dónde empezar.</p></div>
-    <div class="pain reveal"><div class="pic">🌀</div><p>Empiezas con todo el lunes… y para el jueves ya lo dejaste.</p></div>
-    <div class="pain reveal"><div class="pic">🤷‍♀️</div><p>No saber qué te toca hacer <em>hoy</em>, en concreto.</p></div>
-    <div class="pain reveal"><div class="pic">📉</div><p>Perder la motivación porque no ves tu avance en ningún lado.</p></div>
+  <div class="phones" role="list">
+    <figure class="shot" role="listitem">
+      <div class="phone"><div class="screen"><svg class="sbar" aria-hidden="true"><use href="#sbar"/></svg><img src="img/app-hoy.webp" alt="Pantalla Hoy de Gelatin App: tu ritual del día con la receta de gelatina" width="780" height="1688" fetchpriority="low" decoding="async"></div></div>
+      <figcaption><b>Tu ritual del día</b><span>Abres la app y ya sabes qué preparar hoy.</span></figcaption>
+    </figure>
+    <figure class="shot" role="listitem">
+      <div class="phone"><div class="screen"><svg class="sbar" aria-hidden="true"><use href="#sbar"/></svg><img src="img/app-tu-dia.webp" alt="Lista de tareas del día en Gelatin App: gelatina, agua, caminata y chía" width="780" height="1688" fetchpriority="low" decoding="async"></div></div>
+      <figcaption><b>Una rutina simple</b><span>Pequeñas tareas para marcar a lo largo del día.</span></figcaption>
+    </figure>
+    <figure class="shot" role="listitem">
+      <div class="phone"><div class="screen"><svg class="sbar white" aria-hidden="true"><use href="#sbar"/></svg><img src="img/app-receta.webp" alt="Receta de gelatina clásica con té verde: ingredientes y preparación paso a paso" width="780" height="1688" fetchpriority="low" decoding="async"></div></div>
+      <figcaption><b>Recetas paso a paso</b><span>Ingredientes y preparación, explicados con claridad.</span></figcaption>
+    </figure>
+    <figure class="shot" role="listitem">
+      <div class="phone"><div class="screen"><svg class="sbar white" aria-hidden="true"><use href="#sbar"/></svg><img src="img/app-progreso.webp" alt="Pantalla Progreso de Gelatin App: tu evolución y el próximo hito" width="780" height="1688" fetchpriority="low" decoding="async"></div></div>
+      <figcaption><b>Tu evolución</b><span>Registra tus datos y mira cada hito del camino.</span></figcaption>
+    </figure>
   </div>
+  <p class="swipe">Desliza para ver más<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p>
+</section>
 
-  <!-- ═══ SOLUÇÃO / QUÉ ES ═══ -->
-  <div class="sec-h reveal"><span class="k">La solución</span><h2>Una app que ordena todo por ti</h2></div>
-  <div class="card reveal">
-    <p>Gelatin App es una <strong>aplicación web de contenido educativo</strong>: recetas y guías de hábitos de alimentación, organizadas en un <strong>protocolo guiado de 30 días</strong> fácil de seguir. En lugar de buscar y decidir cada día, abres la app y ya sabes exactamente qué hacer.</p>
-    <p>Cada día tienes una <strong>misión simple</strong>, acceso a la <strong>biblioteca de recetas</strong> (incluida la receta de la gelatina) y <strong>guías paso a paso</strong> que explican cada paso, a tu propio ritmo. Es material <strong>informativo y educativo</strong> para acompañar tu rutina — no es asesoramiento médico ni nutricional, ni un tratamiento.</p>
-  </div>
+<main class="container">
 
   <!-- ═══ CÓMO FUNCIONA ═══ -->
-  <div class="sec-h reveal"><span class="k">Cómo funciona</span><h2>En 3 pasos simples</h2></div>
-  <div class="steps">
-    <div class="step reveal"><div class="step-n">1</div><div class="step-c"><h4>Responde un quiz corto</h4><p>Cuéntanos sobre tu rutina y tus preferencias para personalizar tu plan.</p></div></div>
-    <div class="step reveal"><div class="step-n">2</div><div class="step-c"><h4>Recibe tu plan de 30 días</h4><p>La app arma tu calendario diario y tu primera receta de la gelatina.</p></div></div>
-    <div class="step reveal"><div class="step-n">3</div><div class="step-c"><h4>Sigue tu rutina día a día</h4><p>Abre la misión de cada día y consulta las recetas y guías cuando quieras.</p></div></div>
-  </div>
+  <section class="sec">
+    <div class="sec-h reveal"><span class="kicker">Cómo funciona</span><h2>Empiezas en 3 pasos</h2></div>
+    <div class="steps">
+      <div class="card step reveal"><div class="step-n">1</div><div><h3>Responde un quiz corto</h3><p>Cuéntanos sobre tu rutina y tus preferencias para personalizar tu plan.</p></div></div>
+      <div class="card step reveal"><div class="step-n">2</div><div><h3>Recibe tu plan de 30 días</h3><p>La app arma tu calendario y te muestra tu primera receta de gelatina.</p></div></div>
+      <div class="card step reveal"><div class="step-n">3</div><div><h3>Sigue tu rutina día a día</h3><p>Abre la app, haz lo del día y márcalo. Así de simple.</p></div></div>
+    </div>
+  </section>
 
   <!-- ═══ QUÉ INCLUYE ═══ -->
-  <div class="sec-h reveal"><span class="k">Tu acceso incluye</span><h2>Todo en un solo lugar</h2></div>
-  <div class="feats">
-    <div class="feat reveal"><div class="f-ic">📅</div><div><h4>Protocolo guiado de 30 días</h4><p>Una misión simple cada día, fácil de seguir y marcar como hecha.</p></div></div>
-    <div class="feat reveal"><div class="f-ic">🍮</div><div><h4>Biblioteca de recetas paso a paso</h4><p>Incluida la receta de la gelatina y sus variaciones, explicadas con claridad.</p></div></div>
-    <div class="feat reveal"><div class="f-ic">📋</div><div><h4>Guías paso a paso</h4><p>Guías cortas para acompañar cada etapa de tu rutina.</p></div></div>
-    <div class="feat reveal"><div class="f-ic">📈</div><div><h4>Seguimiento de tu rutina</h4><p>Registra tus hábitos día a día y visualiza tu avance en el calendario.</p></div></div>
-    <div class="feat reveal"><div class="f-ic">📱</div><div><h4>Acceso en el navegador</h4><p>En tu teléfono, tablet o computadora. Sin descargas ni instalaciones.</p></div></div>
-  </div>
+  <section class="sec">
+    <div class="sec-h reveal"><span class="kicker">Tu acceso incluye</span><h2>Todo en un solo lugar</h2></div>
+    <div class="card feats reveal">
+      <div class="feat"><div class="feat-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div><div><h3>Protocolo guiado de 30 días</h3><p>Una misión simple cada día, fácil de seguir y de marcar como hecha.</p></div></div>
+      <div class="feat"><div class="feat-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg></div><div><h3>Recetas de gelatina por fase</h3><p>Ingredientes, opciones y preparación paso a paso, explicadas con claridad.</p></div></div>
+      <div class="feat"><div class="feat-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div><div><h3>Tu rutina del día</h3><p>Agua, movimiento y pequeños hábitos, organizados en un solo lugar.</p></div></div>
+      <div class="feat"><div class="feat-ic"><svg class="ic" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></div><div><h3>Seguimiento de tu avance</h3><p>Registra tu progreso y visualiza tus hitos semana a semana.</p></div></div>
+      <div class="feat"><div class="feat-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg></div><div><h3>Acceso en el navegador</h3><p>En tu teléfono, tablet o computadora. Sin descargas ni instalaciones.</p></div></div>
+    </div>
+  </section>
 
   <!-- ═══ PARA QUIÉN ═══ -->
-  <div class="sec-h reveal"><span class="k">¿Es para ti?</span><h2>Hecha para quien quiere orden</h2></div>
-  <div class="who">
-    <div class="who-col yes reveal">
-      <h4><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Sí, si…</h4>
-      <ul>
-        <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Quieres recetas y una rutina ordenada en un solo lugar.</li>
-        <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Prefieres que te guíen paso a paso, sin pensar tanto.</li>
-        <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Te gusta seguir tu progreso día a día.</li>
-      </ul>
+  <section class="sec">
+    <div class="sec-h reveal"><span class="kicker">¿Es para ti?</span><h2>Hecha para quien quiere orden</h2></div>
+    <div class="who">
+      <div class="card yes reveal">
+        <h3><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Sí, si…</h3>
+        <ul>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Quieres recetas y una rutina ordenada en un solo lugar.</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Prefieres que te guíen paso a paso.</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Te gusta ver tu progreso día a día.</li>
+        </ul>
+      </div>
+      <div class="card no reveal">
+        <h3><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>No, si…</h3>
+        <ul>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>Buscas un tratamiento médico o resultados garantizados.</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>No piensas dedicarle unos minutos al día.</li>
+        </ul>
+      </div>
     </div>
-    <div class="who-col no reveal s2">
-      <h4><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>No, si…</h4>
+  </section>
+
+  <!-- ═══ OFERTA ═══ -->
+  <section class="sec" id="oferta">
+    <div class="sec-h reveal"><span class="kicker">La oferta</span><h2>Acceso completo a Gelatin App</h2></div>
+    <div class="card offer reveal">
+      <span class="offer-tag">Acceso completo</span>
+      <div class="price"><small>US$</small>27</div>
+      <div class="price-sub">Pago único · sin cargos recurrentes</div>
       <ul>
-        <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>Buscas un tratamiento médico o resultados garantizados.</li>
-        <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>No piensas seguir el plan ni dedicarle unos minutos al día.</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Protocolo guiado de 30 días</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Recetas de gelatina paso a paso</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Rutina diaria y seguimiento de tu avance</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Garantía de 60 días, sin preguntas</li>
       </ul>
+      <a href="https://www.checkout-ds24.com/product/705969" class="btn">Quiero mi acceso — US$ 27<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <p class="btn-note">Pago seguro a través de Digistore24 · acceso inmediato</p>
     </div>
-  </div>
 
-  <!-- ═══ COMPARACIÓN ═══ -->
-  <div class="sec-h reveal"><span class="k">Tus opciones</span><h2>Por qué una app y no recetas sueltas</h2></div>
-  <div class="compare reveal">
-    <div class="crow head"><div class="cell feat">&nbsp;</div><div class="cell us">Gelatin App</div><div class="cell">Recetas sueltas</div><div class="cell">Sin guía</div></div>
-    <div class="crow"><div class="cell feat">Plan día a día</div><div class="cell us"><span class="y">✓</span></div><div class="cell"><span class="n">—</span></div><div class="cell"><span class="n">—</span></div></div>
-    <div class="crow"><div class="cell feat">Recetas paso a paso</div><div class="cell us"><span class="y">✓</span></div><div class="cell"><span class="y">✓</span></div><div class="cell"><span class="n">—</span></div></div>
-    <div class="crow"><div class="cell feat">Guías paso a paso</div><div class="cell us"><span class="y">✓</span></div><div class="cell"><span class="n">—</span></div><div class="cell"><span class="n">—</span></div></div>
-    <div class="crow"><div class="cell feat">Seguimiento de tu avance</div><div class="cell us"><span class="y">✓</span></div><div class="cell"><span class="n">—</span></div><div class="cell"><span class="n">—</span></div></div>
-    <div class="crow"><div class="cell feat">Precio</div><div class="cell us">US$ 27</div><div class="cell">—</div><div class="cell">—</div></div>
-  </div>
-
-  <!-- ═══ OFERTA / PRECIO ═══ -->
-  <div class="sec-h reveal"><span class="k">La oferta</span><h2>Acceso completo a Gelatin App</h2></div>
-  <div class="price reveal">
-    <div class="p-name">Acceso completo</div>
-    <div class="p-val">US$ 27</div>
-    <div class="p-model">Pago único · sin cargos recurrentes</div>
-    <ul class="p-feat">
-      <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Protocolo guiado de 30 días</li>
-      <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Biblioteca de recetas + guías paso a paso</li>
-      <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Seguimiento de tu rutina</li>
-      <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Garantía de 60 días, sin preguntas</li>
-    </ul>
-    <a href="https://www.checkout-ds24.com/product/705969" class="cta">Obtener acceso — US$ 27</a>
-    <div class="cta-note">Pago seguro a través de Digistore24 · acceso inmediato en el navegador.</div>
-  </div>
-
-  <!-- ═══ GARANTÍA ═══ -->
-  <div class="guarantee reveal">
-    <svg class="g-ic" viewBox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="25" fill="#BBF0CF"/><circle cx="25" cy="25" r="18" fill="#52C97F"/><path d="M17 25l5 5 11-11" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div><h4>Garantía de 60 días — sin preguntas</h4><p>Si no estás satisfecha por cualquier motivo dentro de los primeros 60 días, escríbenos y te devolvemos el 100%, de forma incondicional y sin pedir pruebas.</p></div>
-  </div>
+    <div class="guarantee reveal">
+      <div class="g-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div>
+        <h3>Garantía incondicional de 60 días</h3>
+        <p>Si no estás satisfecha por cualquier motivo dentro de los primeros 60 días, escríbenos a <a href="mailto:support.gelatinapp@gmail.com">support.gelatinapp@gmail.com</a> y te devolvemos el 100%, sin preguntas y sin pedir pruebas. Ver la <a href="reembolso/">política de reembolso</a>.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- ═══ FAQ ═══ -->
-  <div class="sec-h reveal"><span class="k">Antes de empezar</span><h2>Preguntas frecuentes</h2></div>
-  <div class="faqs reveal">
-    <details class="faq"><summary class="faq-q"><span>¿Cómo accedo después de comprar?</span><span class="tg">+</span></summary><div class="faq-a">Justo después de la compra recibirás por correo tus datos de acceso a Gelatin App. Funciona en el navegador, en cualquier dispositivo, sin descargas. Revisa tu carpeta de spam si no ves el correo enseguida.</div></details>
-    <details class="faq"><summary class="faq-q"><span>¿Hay cargos recurrentes?</span><span class="tg">+</span></summary><div class="faq-a">No. Es un <strong>pago único de US$ 27</strong> — sin suscripción ni renovaciones.</div></details>
-    <details class="faq"><summary class="faq-q"><span>¿Cómo aparece el cargo en mi extracto?</span><span class="tg">+</span></summary><div class="faq-a">Tu compra es procesada de forma segura por <strong>Digistore24</strong> y aparecerá en tu extracto como <strong>D24 - Order ID</strong>. Si ves este cargo, es de tu compra — no es un fraude.</div></details>
-    <details class="faq"><summary class="faq-q"><span>¿Puedo pedir un reembolso?</span><span class="tg">+</span></summary><div class="faq-a">Sí. Tienes una <strong>garantía de 60 días, incondicional y sin preguntas</strong>. Escríbenos a <strong>support.gelatinapp@gmail.com</strong> dentro de los 60 días y te devolvemos el 100%. Ver la <a href="reembolso/">política de reembolso</a>.</div></details>
-    <details class="faq"><summary class="faq-q"><span>¿Esto es asesoramiento médico o nutricional?</span><span class="tg">+</span></summary><div class="faq-a">No. Gelatin App ofrece <strong>contenido educativo, recetas y guías de hábitos</strong>. No es asesoramiento médico ni nutricional, ni un tratamiento, y no sustituye la consulta con un profesional de la salud.</div></details>
-    <details class="faq"><summary class="faq-q"><span>¿En qué dispositivos funciona?</span><span class="tg">+</span></summary><div class="faq-a">En cualquier dispositivo con navegador — teléfono, tablet o computadora. No necesitas descargar ninguna aplicación.</div></details>
-  </div>
+  <section class="sec">
+    <div class="sec-h reveal"><span class="kicker">Antes de empezar</span><h2>Preguntas frecuentes</h2></div>
+    <div class="card faqs reveal">
+      <details class="faq"><summary>¿Cómo accedo después de comprar?<span class="pm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-a">Justo después de la compra recibirás por correo tu acceso a Gelatin App. Funciona en el navegador, en cualquier dispositivo, sin descargas. Revisa tu carpeta de spam si no ves el correo enseguida.</div></details>
+      <details class="faq"><summary>¿Hay cargos recurrentes?<span class="pm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-a">No. Es un <strong>pago único de US$ 27</strong>, sin suscripción ni renovaciones.</div></details>
+      <details class="faq"><summary>¿Cómo aparece el cargo en mi extracto?<span class="pm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-a">Tu compra es procesada de forma segura por <strong>Digistore24</strong> y aparecerá en tu extracto como <strong>D24 - Order ID</strong>. Si ves este cargo, es de tu compra, no es un fraude.</div></details>
+      <details class="faq"><summary>¿Puedo pedir un reembolso?<span class="pm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-a">Sí. Tienes una <strong>garantía de 60 días, incondicional y sin preguntas</strong>. Escríbenos a <strong>support.gelatinapp@gmail.com</strong> dentro de los 60 días y te devolvemos el 100%. Ver la <a href="reembolso/">política de reembolso</a>.</div></details>
+      <details class="faq"><summary>¿Esto es asesoramiento médico o nutricional?<span class="pm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-a">No. Gelatin App ofrece <strong>contenido educativo, recetas y guías de hábitos</strong>. No es asesoramiento médico ni nutricional, ni un tratamiento, y no sustituye la consulta con un profesional de la salud.</div></details>
+      <details class="faq"><summary>¿En qué dispositivos funciona?<span class="pm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-a">En cualquier dispositivo con navegador: teléfono, tablet o computadora. No necesitas descargar ninguna aplicación.</div></details>
+    </div>
 
-  <!-- ═══ DISCLAIMER ═══ -->
-  <div class="disclaimer reveal">
-    <h4>Aviso importante</h4>
-    <p>Gelatin App es contenido educativo (recetas y guías de hábitos). No es asesoramiento médico ni nutricional, ni un tratamiento, y no sustituye la consulta con un profesional de la salud. Los resultados varían de persona a persona y dependen de cada caso. Consulta a tu médico antes de realizar cambios en tu alimentación o estilo de vida, especialmente si estás embarazada, en período de lactancia, o tienes alguna condición de salud.</p>
-  </div>
+    <div class="disclaimer reveal">
+      <h3>Aviso importante</h3>
+      <p>Gelatin App es contenido educativo (recetas y guías de hábitos). No es asesoramiento médico ni nutricional, ni un tratamiento, y no sustituye la consulta con un profesional de la salud. Los resultados varían de persona a persona y dependen de cada caso. Consulta a tu médico antes de realizar cambios en tu alimentación o estilo de vida, especialmente si estás embarazada, en período de lactancia, o tienes alguna condición de salud.</p>
+    </div>
+  </section>
 
   <!-- ═══ CTA FINAL ═══ -->
-  <div class="band reveal">
+  <section class="final reveal">
     <h2>Empieza tu protocolo de 30 días hoy</h2>
-    <p>Acceso inmediato, en el navegador, con garantía de 60 días sin preguntas.</p>
-    <a href="https://www.checkout-ds24.com/product/705969" class="cta">Obtener acceso — US$ 27</a>
-  </div>
+    <p>Acceso inmediato en el navegador, con garantía de 60 días sin preguntas.</p>
+    <a href="https://www.checkout-ds24.com/product/705969" class="btn">Quiero mi acceso — US$ 27<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p class="btn-note">Pago único · sin suscripción</p>
+  </section>
 
   <!-- ═══ SOPORTE ═══ -->
-  <div class="support reveal">
-    <div class="s-emoji">💚</div>
-    <h4>Estamos para ayudarte</h4>
-    <p>¿Tienes una duda, necesitas ayuda con el acceso o quieres un reembolso? Respondemos en 24 horas.</p>
-    <a href="mailto:support.gelatinapp@gmail.com"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>support.gelatinapp@gmail.com</a>
+  <div class="card support reveal">
+    <img src="img/gelatino.webp" alt="" width="72" height="72">
+    <div>
+      <h3>Estamos para ayudarte</h3>
+      <p>¿Dudas con el acceso o quieres un reembolso? Respondemos en 24 horas.</p>
+      <a href="mailto:support.gelatinapp@gmail.com"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 5L2 7"/></svg>support.gelatinapp@gmail.com</a>
+    </div>
   </div>
 
-  <!-- ═══ FOOTER ═══ -->
-  <div class="foot">
-    <p class="foot-links"><a href="reembolso/">Reembolso</a> · <a href="terminos/">Términos</a> · <a href="privacidad/">Privacidad</a></p>
-    <p>¿Prefieres no recibir nuestros correos? Puedes darte de baja en cualquier momento con el enlace al final de cada correo, o escribiéndonos a <a href="mailto:support.gelatinapp@gmail.com">support.gelatinapp@gmail.com</a>.</p>
-    <p>© 2026 Gelatin App · Todos los derechos reservados<br>Este cargo aparecerá en tu extracto como <strong>D24 - Order ID</strong></p>
-  </div>
+</main>
 
-</div>
+<footer class="container">
+  <p class="foot-links"><a href="reembolso/">Reembolso</a> · <a href="terminos/">Términos</a> · <a href="privacidad/">Privacidad</a></p>
+  <p>¿Prefieres no recibir nuestros correos? Puedes darte de baja en cualquier momento con el enlace al final de cada correo, o escribiéndonos a <a href="mailto:support.gelatinapp@gmail.com">support.gelatinapp@gmail.com</a>.</p>
+  <p>© 2026 Gelatin App · Todos los derechos reservados<br>Este cargo aparecerá en tu extracto como <strong>D24 - Order ID</strong></p>
+</footer>
 
 <script type="text/javascript">
   var s=document.createElement("script");
@@ -376,8 +394,12 @@ digistorePromocode( { "product_id": 705969, "adjust_domain": true } );
   document.head.appendChild(s);
 </script>
 <script>
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el);});
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  })();
 </script>
 
 </body>
