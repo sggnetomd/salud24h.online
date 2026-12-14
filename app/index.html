@@ -18,6 +18,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://scripts.converteai.net">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -52,6 +53,7 @@
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
   .hero h1{font-size:33px;font-weight:900;line-height:1.1;letter-spacing:-.5px;margin-bottom:11px}
   .hero .deck{font-size:15.5px;font-weight:600;color:rgba(255,255,255,.95);line-height:1.5;max-width:36ch;margin:0 auto}
+  .vsl-wrap{margin:24px -8px 6px;border-radius:14px;overflow:hidden;box-shadow:0 12px 36px rgba(45,27,27,.30)}
   .device-stage{display:flex;justify-content:center;margin:26px 0 6px}
   .device-img{width:312px;max-width:82%;height:auto;display:block;filter:drop-shadow(0 26px 42px rgba(45,27,27,.34));animation:floatY 6.5s ease-in-out infinite}
   @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -195,8 +197,10 @@ digistorePromocode( { "product_id": 705969, "adjust_domain": true } );
     <span class="eyebrow"><span class="dot"></span>Aplicación web · Acceso digital</span>
     <h1>Tu protocolo de 30 días, en una sola app.</h1>
     <div class="deck">Gelatin App reúne las recetas, los hábitos y las guías en un plan diario simple de seguir — paso a paso, sin complicaciones.</div>
-    <div class="device-stage">
-      <img class="device-img" src="img/app-iphone-3.png" alt="Gelatin App en un iPhone: tu misión del día y la receta" width="501" height="891">
+    <div class="vsl-wrap">
+      <vturb-smartplayer id="vid-6b10bc4e162f3a4ffd626632" style="display:block;margin:0 auto;width:100%;max-width:400px;">
+        <div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.77777777777777% 0 0;z-index:0;background-color:black;"></div>
+      </vturb-smartplayer>
     </div>
     <a href="https://www.checkout-ds24.com/product/705969" class="cta">Obtener acceso — US$ 27</a>
     <div class="trust">
@@ -341,6 +345,12 @@ digistorePromocode( { "product_id": 705969, "adjust_domain": true } );
 
 </div>
 
+<script type="text/javascript">
+  var s=document.createElement("script");
+  s.src="https://scripts.converteai.net/65eee9f4-ec2d-46b0-a2b3-9b1ecf0653c2/players/6b10bc4e162f3a4ffd626632/v4/player.js";
+  s.async=!0;
+  document.head.appendChild(s);
+</script>
 <script>
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el);});
