@@ -8,18 +8,15 @@
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/webp" href="img/logo-icon.webp">
 
-<!-- ╔════════════════════════════════════════════════════════════════════╗
-     ║  SALES/COMPLIANCE — Gelatin App (ES) · trilho DIGISTORE24            ║
-     ║  Estrutura modelada na sales page do LoveApp (hero→dor→solución→    ║
-     ║  cómo→incluido→para quién→comparación→oferta→garantía→FAQ→CTA).      ║
-     ║  Compliance: 60d incondicional · sem selo/countdown/depoimentos ·   ║
-     ║  sem claim de peso · disclaimer médico · unsubscribe no footer.     ║
-     ╚════════════════════════════════════════════════════════════════════╝ -->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://scripts.converteai.net">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Digistore24 promocode -->
+<script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
+<script type="text/javascript">
+digistorePromocode( { "product_id": 705969, "adjust_domain": true } );
+</script>
 <style>
   :root{
     --rose:#E84070; --coral:#E8634A; --amber:#F5A623; --green:#52C97F;
@@ -36,6 +33,7 @@
   body{font-family:'Nunito',ui-rounded,system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{max-width:100%;height:auto;display:block}
   .wrap{max-width:480px;margin:0 auto;padding:0 20px 56px;position:relative}
+  .wrap-wide{max-width:860px;margin:0 auto;padding:0 20px}
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.device-img{animation:none!important}}
@@ -43,23 +41,43 @@
   .brand{text-align:center;padding:20px 0 4px}
   .brand img{width:92px;margin:0 auto}
 
-  /* HERO */
-  .hero{position:relative;background:var(--grad-hero);border-radius:28px;padding:30px 24px 30px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 20px 50px -16px rgba(194,45,96,.45)}
-  .hero::before{content:'';position:absolute;top:-60px;right:-50px;width:170px;height:170px;background:rgba(255,255,255,.13);border-radius:50%}
-  .hero::after{content:'';position:absolute;bottom:-50px;left:-40px;width:130px;height:130px;background:rgba(255,255,255,.10);border-radius:50%}
+  /* HERO — split layout */
+  .hero{position:relative;background:var(--grad-hero);border-radius:28px;padding:36px 32px 32px;color:#fff;overflow:hidden;box-shadow:0 20px 50px -16px rgba(194,45,96,.45)}
+  .hero::before{content:'';position:absolute;top:-80px;right:-60px;width:220px;height:220px;background:rgba(255,255,255,.10);border-radius:50%}
+  .hero::after{content:'';position:absolute;bottom:-60px;left:-50px;width:160px;height:160px;background:rgba(255,255,255,.07);border-radius:50%}
   .hero>*{position:relative;z-index:1}
+  .hero-top{text-align:center;margin-bottom:24px}
   .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:7px 15px;border-radius:999px;margin-bottom:15px}
   .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 2.2s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-  .hero h1{font-size:33px;font-weight:900;line-height:1.1;letter-spacing:-.5px;margin-bottom:11px}
-  .hero .deck{font-size:15.5px;font-weight:600;color:rgba(255,255,255,.95);line-height:1.5;max-width:36ch;margin:0 auto}
-  .vsl-wrap{margin:24px -8px 6px;border-radius:14px;overflow:hidden;box-shadow:0 12px 36px rgba(45,27,27,.30)}
-  .device-stage{display:flex;justify-content:center;margin:26px 0 6px}
-  .device-img{width:312px;max-width:82%;height:auto;display:block;filter:drop-shadow(0 26px 42px rgba(45,27,27,.34));animation:floatY 6.5s ease-in-out infinite}
-  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .hero h1{font-size:30px;font-weight:900;line-height:1.12;letter-spacing:-.5px;margin-bottom:11px}
+  .hero .deck{font-size:15px;font-weight:600;color:rgba(255,255,255,.92);line-height:1.5;max-width:48ch;margin:0 auto}
+
+  /* split row */
+  .hero-split{display:flex;gap:28px;align-items:center}
+  .hero-vsl{flex:1.2;min-width:0}
+  .hero-device{flex:0.8;display:flex;justify-content:center;align-items:center}
+  .vsl-frame{border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35);background:#000}
+  .device-img{width:100%;max-width:240px;height:auto;display:block;filter:drop-shadow(0 20px 36px rgba(45,27,27,.40));animation:floatY 6.5s ease-in-out infinite}
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .hero-bottom{text-align:center;margin-top:24px}
   .trust{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
   .trust .t{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:6px 11px;border-radius:999px}
   .trust .t svg{width:13px;height:13px}
+
+  @media(max-width:680px){
+    .hero{padding:28px 20px 26px}
+    .hero-split{flex-direction:column;gap:20px}
+    .hero-device{order:-1}
+    .device-img{max-width:180px}
+    .hero h1{font-size:26px}
+  }
+
+  /* CTA */
+  .cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:15px 20px;background:var(--grad-cta);color:#fff;font-size:17px;font-weight:900;text-align:center;border-radius:999px;text-decoration:none;box-shadow:var(--sh-btn);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+  .cta:hover{transform:translateY(-2px)}
+  .cta-note{font-size:12.5px;color:var(--muted);margin-top:13px;line-height:1.5}
 
   /* TRUST BAR */
   .trustbar{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:18px;overflow:hidden;margin-top:16px;box-shadow:var(--sh-sm)}
@@ -134,12 +152,6 @@
   .price .p-feat li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#5a4a48}
   .price .p-feat li svg{flex-shrink:0;width:18px;height:18px;color:var(--green);margin-top:1px}
 
-  /* CTA */
-  .cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:15px 20px;background:var(--grad-cta);color:#fff;font-size:17px;font-weight:900;text-align:center;border-radius:999px;text-decoration:none;box-shadow:var(--sh-btn);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
-  .cta:hover{transform:translateY(-2px)}
-  .cta-note{font-size:12.5px;color:var(--muted);margin-top:13px;line-height:1.5}
-  .hero .cta{margin-top:22px}
-
   /* GUARANTEE */
   .guarantee{display:flex;align-items:center;gap:14px;background:rgba(82,201,127,.10);border:1.5px solid rgba(82,201,127,.35);border-radius:18px;padding:18px;margin-top:16px}
   .guarantee .g-ic{width:50px;height:50px;flex-shrink:0}
@@ -179,35 +191,47 @@
   .foot p{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
   .foot-links a{color:var(--rose);font-weight:800;text-decoration:none}
 </style>
-<!-- Digistore24 promocode -->
-<script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
-<script type="text/javascript">
-digistorePromocode( { "product_id": 705969, "adjust_domain": true } );
-</script>
 </head>
 <body>
 
-<div class="wrap">
+<div class="wrap-wide">
 
   <!-- BRAND -->
   <div class="brand"><img src="img/logo.webp" alt="Gelatin App" width="92" height="92"></div>
 
   <!-- ═══ HERO ═══ -->
   <div class="hero reveal in">
-    <span class="eyebrow"><span class="dot"></span>Aplicación web · Acceso digital</span>
-    <h1>Tu protocolo de 30 días, en una sola app.</h1>
-    <div class="deck">Gelatin App reúne las recetas, los hábitos y las guías en un plan diario simple de seguir — paso a paso, sin complicaciones.</div>
-    <div class="vsl-wrap">
-      <vturb-smartplayer id="vid-6b10bc4e162f3a4ffd626632" style="display:block;margin:0 auto;width:100%;max-width:400px;">
-        <div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.77777777777777% 0 0;z-index:0;background-color:black;"></div>
-      </vturb-smartplayer>
+    <div class="hero-top">
+      <span class="eyebrow"><span class="dot"></span>Aplicación web · Acceso digital</span>
+      <h1>Tu protocolo de 30 días, en una sola app.</h1>
+      <div class="deck">Recetas, hábitos y guías en un plan diario simple de seguir — paso a paso, sin complicaciones.</div>
     </div>
-    <a href="https://www.checkout-ds24.com/product/705969" class="cta">Obtener acceso — US$ 27</a>
-    <div class="trust">
-      <span class="t"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>Acceso inmediato</span>
-      <span class="t"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>60 días de garantía</span>
+
+    <div class="hero-split">
+      <div class="hero-vsl">
+        <div class="vsl-frame">
+          <vturb-smartplayer id="vid-6b10bc4e162f3a4ffd626632" style="display:block;width:100%;">
+            <div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.77777777777777% 0 0;z-index:0;background-color:black;"></div>
+          </vturb-smartplayer>
+        </div>
+      </div>
+      <div class="hero-device">
+        <img class="device-img" src="img/app-iphone-3.png" alt="Gelatin App en un iPhone" width="501" height="891">
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <a href="https://www.checkout-ds24.com/product/705969" class="cta">Obtener acceso — US$ 27</a>
+      <div class="trust">
+        <span class="t"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>Acceso inmediato</span>
+        <span class="t"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>60 días de garantía</span>
+      </div>
     </div>
   </div>
+
+</div>
+
+<div class="wrap">
 
   <!-- ═══ TRUST BAR ═══ -->
   <div class="trustbar reveal">
