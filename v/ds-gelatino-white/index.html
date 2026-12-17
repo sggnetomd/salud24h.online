@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelatino — Prueba por US$1</title>
+<meta name="description" content="Prueba Gelatino durante 14 días por solo US$1. Si te convence, continúas por US$17 al mes. Si no, cancelas sin compromiso.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/webp" href="/up-gelatino/img/logo-icon.webp">
+<script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
+<script>digistoreUpsell()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#EA4760;--coral:#F0644D;--amber:#F5A623;--green:#52C97F;
+    --cream:#FFF9F5;--card:#FEF0E7;--text:#281719;--muted:#88797A;--border:#EEDBD3;
+    --grad-cta:linear-gradient(135deg,#F0644D 0%,#EA4760 100%);
+    --grad-soft:linear-gradient(160deg,#FFF3EA 0%,#FFE9ED 100%);
+    --sh-sm:0 2px 8px rgba(40,23,25,.08);--sh-md:0 8px 24px rgba(40,23,25,.12);
+    --sh-btn:0 8px 22px rgba(234,71,96,.36);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --amber-bg:#FFF1D8;--amber-text:#A65F10;--green-bg:#E5F6EC;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Nunito',ui-rounded,system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{max-width:480px;margin:0 auto;padding:0 20px 56px;position:relative}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  .brand{text-align:center;padding:20px 0 4px}
+  .brand img{width:60px;margin:0 auto}
+  .hero{padding:40px 0 20px;text-align:center}
+  .hero .mascot{width:120px;height:120px;margin:0 auto 20px;filter:drop-shadow(0 8px 24px rgba(234,71,96,.18))}
+  .hero .eyebrow{display:inline-block;padding:6px 16px;border-radius:999px;background:var(--amber-bg);color:var(--amber-text);font-size:13px;font-weight:800;letter-spacing:.02em;margin-bottom:16px}
+  .hero h1{font-size:28px;font-weight:900;line-height:1.15;margin-bottom:12px}
+  .hero h1 span{color:var(--rose)}
+  .hero .sub{font-size:16px;color:#655556;max-width:420px;margin:0 auto}
+  .offer{background:#fff;border:2px solid var(--border);border-radius:24px;padding:36px 24px;text-align:center;box-shadow:var(--sh-md);margin-top:28px;position:relative;overflow:hidden}
+  .offer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad-cta)}
+  .offer>*{position:relative;z-index:1}
+  .offer .trial-label{display:inline-block;padding:6px 18px;border-radius:999px;background:var(--green-bg);color:#1B7847;font-size:14px;font-weight:800;margin-bottom:16px}
+  .offer .price-row{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-bottom:6px}
+  .offer .price-big{font-size:56px;font-weight:900;color:var(--rose);line-height:1}
+  .offer .price-big sup{font-size:24px;vertical-align:super;margin-right:2px}
+  .offer .then{font-size:15px;color:var(--muted);margin-bottom:24px}
+  .offer .then strong{color:#655556;font-weight:700}
+  .cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:15px 20px;background:var(--grad-cta);color:#fff;font-size:17px;font-weight:900;text-align:center;border-radius:999px;text-decoration:none;box-shadow:var(--sh-btn);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+  .cta:hover{transform:translateY(-2px)}
+  .cta-note{font-size:12.5px;color:var(--muted);margin-top:13px;line-height:1.5}
+  .cta-decline{display:inline-block;margin-top:13px;font-size:13.5px;font-weight:700;color:inherit;opacity:.72;text-decoration:underline;text-underline-offset:2px}
+  .sec-h{text-align:center;margin:36px 0 4px}
+  .sec-h .k{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;color:var(--rose)}
+  .sec-h h2{font-size:24px;font-weight:900;color:var(--text);line-height:1.18;letter-spacing:-.3px;margin-top:7px}
+  .steps{margin-top:18px}
+  .step{display:flex;gap:15px;align-items:flex-start;background:#fff;border-radius:16px;padding:16px;box-shadow:var(--sh-sm)}
+  .step+.step{margin-top:11px}
+  .step-n{width:38px;height:38px;background:var(--grad-cta);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0}
+  .step-c h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:3px}
+  .step-c p{font-size:13.5px;color:var(--muted);line-height:1.5}
+  .benefits{margin-top:18px}
+  .ben{display:flex;gap:10px;align-items:flex-start;padding:10px 0;font-size:15px;color:#655556}
+  .ben svg{flex-shrink:0;width:20px;height:20px;color:#52C97F;margin-top:2px}
+  .guarantee{display:flex;align-items:center;gap:14px;background:rgba(82,201,127,.10);border:1.5px solid rgba(82,201,127,.35);border-radius:18px;padding:18px;margin-top:20px}
+  .guarantee .g-ic{width:50px;height:50px;flex-shrink:0}
+  .guarantee h4{font-size:15px;font-weight:800;color:#1F7A48;margin-bottom:3px}
+  .guarantee p{font-size:13px;color:#3d7a57;line-height:1.5}
+  .faqs{margin-top:16px;background:#fff;border-radius:20px;padding:6px 20px;box-shadow:var(--sh-sm)}
+  .faq{border-bottom:1px solid var(--border);padding:16px 0}
+  .faq:last-child{border-bottom:none}
+  .faq-q{font-size:14.5px;font-weight:800;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none}
+  .faq-q::-webkit-details-marker{display:none}
+  .faq-q .tg{width:25px;height:25px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s var(--ease);font-size:16px;color:var(--rose);font-weight:800}
+  .faq[open] .faq-q .tg{transform:rotate(45deg)}
+  .faq-a{font-size:13.5px;color:var(--muted);line-height:1.6;padding-top:11px}
+  .faq-a strong{color:#6b5b59}
+  .disclaimer{background:#FBF4EF;border:1px solid var(--border);border-radius:16px;padding:17px 18px;margin-top:16px}
+  .disclaimer h4{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:7px}
+  .disclaimer p{font-size:12.5px;color:#8a7a78;line-height:1.55}
+  .final{text-align:center;margin-top:36px}
+  .foot{text-align:center;padding:26px 8px 0}
+  .foot p{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
+  .foot-links a{color:var(--rose);font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="brand"><img src="/up-gelatino/img/logo-icon.webp" alt="Gelatino" width="60" height="60"></div>
+
+  <section class="hero">
+    <img class="mascot reveal in" src="/ds-gelatino/img/gelatino.png" alt="Gelatino" width="120" height="120">
+    <span class="eyebrow reveal in">Oferta especial</span>
+    <h1 class="reveal in">¿No quieres comprometerte?<br><span>Está bien.</span></h1>
+    <p class="sub reveal in">Prueba Gelatino durante 14 días por solo US$1. Si te gusta, continúas. Si no, cancelas y no se cobra nada más.</p>
+  </section>
+
+  <div class="offer reveal in">
+    <span class="trial-label">14 días de prueba</span>
+    <div class="price-row">
+      <span class="price-big"><sup>US$</sup>1</span>
+    </div>
+    <p class="then">Después de 14 días: <strong>US$17 / mes</strong>. Cancelas cuando quieras.</p>
+    <a href="https://www.checkout-ds24.com/answer/yes?template=light" class="cta">Comprar prueba por US$ 1</a>
+    <a href="https://www.digistore24.com/answer/no" class="cta-decline">No, gracias — continuar sin esta oferta</a>
+    <div class="cta-note">Pago seguro a través de Digistore24 · acceso inmediato en tu app.</div>
+  </div>
+
+  <div class="sec-h reveal"><span class="k">Cómo funciona</span><h2>Activa, prueba, decide</h2></div>
+  <div class="steps">
+    <div class="step reveal"><div class="step-n">1</div><div class="step-c"><h4>Activa la prueba</h4><p>Solo US$1. Se activa directo en tu Gelatin App.</p></div></div>
+    <div class="step reveal"><div class="step-n">2</div><div class="step-c"><h4>Usa Gelatino 14 días</h4><p>Texto, foto, audio. Recetas adaptadas. Todo incluido.</p></div></div>
+    <div class="step reveal"><div class="step-n">3</div><div class="step-c"><h4>Tú decides</h4><p>¿Te gusta? Sigue por US$17/mes. ¿No? Cancelas desde tu cuenta de Digistore24.</p></div></div>
+  </div>
+
+  <div class="sec-h reveal"><span class="k">Qué incluye tu prueba</span><h2>Acceso completo</h2></div>
+  <div class="benefits reveal">
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Respuestas por texto, foto y audio cada día</span></div>
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Recetas adaptadas a lo que tengas en casa</span></div>
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Gelatino te explica cada paso del protocolo</span></div>
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Historial de conversaciones guardado</span></div>
+    <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg><span>Acceso completo — igual que la suscripción mensual</span></div>
+  </div>
+
+  <div class="guarantee reveal">
+    <svg class="g-ic" viewBox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="25" fill="#BBF0CF"/><circle cx="25" cy="25" r="18" fill="#52C97F"/><path d="M17 25l5 5 11-11" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h4>Garantía de 60 días — sin preguntas</h4><p>Si cancelas la prueba en tu cuenta de Digistore24 durante los primeros 14 días, no tendrás cargos adicionales. Si decides continuar, tienes 60 días de garantía de devolución.</p></div>
+  </div>
+
+  <div class="sec-h reveal"><span class="k">Preguntas</span><h2>Antes de decidir</h2></div>
+  <div class="faqs reveal">
+    <details class="faq"><summary class="faq-q"><span>¿Qué pasa después de los 14 días?</span><span class="tg">+</span></summary><div class="faq-a">Si no cancelas, tu prueba se convierte automáticamente en suscripción mensual de US$17. Puedes cancelar en cualquier momento desde tu cuenta de <strong>Digistore24</strong> o escribiendo a nuestro soporte.</div></details>
+    <details class="faq"><summary class="faq-q"><span>¿Recibo lo mismo que con la suscripción completa?</span><span class="tg">+</span></summary><div class="faq-a">Sí. Durante la prueba tienes acceso a las mismas funciones: texto, foto, audio, recetas adaptadas e historial de conversaciones.</div></details>
+    <details class="faq"><summary class="faq-q"><span>¿Cómo cancelo si no me convence?</span><span class="tg">+</span></summary><div class="faq-a">Desde tu cuenta de <strong>Digistore24</strong> o escribiendo a nuestro soporte. Si cancelas dentro de los 14 días, no se te cobra nada más después del US$1 inicial.</div></details>
+    <details class="faq"><summary class="faq-q"><span>¿Esto es asesoramiento médico?</span><span class="tg">+</span></summary><div class="faq-a">No. Gelatino ofrece <strong>orientación educativa y recetas adaptadas</strong>. No es asesoramiento médico ni nutricional, ni un tratamiento, y no sustituye la consulta con un profesional de la salud.</div></details>
+  </div>
+
+  <div class="disclaimer reveal">
+    <h4>Aviso importante</h4>
+    <p>Gelatino es una funcionalidad de inteligencia artificial integrada en Gelatin App. Ofrece orientación educativa, recetas adaptadas y apoyo para seguir el protocolo. No es asesoramiento médico ni nutricional, ni un tratamiento, y no sustituye la consulta con un profesional de la salud. Los resultados varían de persona a persona. La suscripción se renueva automáticamente tras el período de prueba. Puedes cancelar en cualquier momento desde tu cuenta de Digistore24.</p>
+  </div>
+
+  <div class="final reveal">
+    <a href="https://www.checkout-ds24.com/answer/yes?template=light" class="cta">Comprar prueba por US$ 1</a>
+    <a href="https://www.digistore24.com/answer/no" class="cta-decline">No, gracias — continuar sin esta oferta</a>
+    <div class="cta-note">US$ 1 hoy por 14 días. Después, US$ 17/mes automáticamente si no cancelas.</div>
+  </div>
+
+  <div class="foot">
+    <p class="foot-links"><a href="/up-gelatino/reembolso/">Reembolso</a> · <a href="/up-gelatino/terminos/">Términos</a> · <a href="/up-gelatino/privacidad/">Privacidad</a></p>
+    <p>¿Necesitas ayuda? Escríbenos a <a href="mailto:support.gelatinapp@gmail.com" style="color:var(--rose)">support.gelatinapp@gmail.com</a>.</p>
+    <p>La suscripción se renueva automáticamente tras el período de prueba hasta su cancelación. Puedes cancelarla desde tu cuenta de Digistore24 o escribiendo a nuestro soporte.</p>
+    <p>© 2026 Gelatino · Todos los derechos reservados<br>Este cargo aparecerá en tu extracto como <strong>D24 - Order ID</strong></p>
+  </div>
+
+</div>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el);});
+</script>
+
+</body>
+</html>
