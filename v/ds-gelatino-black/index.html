@@ -2,403 +2,367 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelatino — Prueba por US$1</title>
+<meta name="description" content="Prueba Gelatino durante 14 días por solo US$1. Si te convence, continúas por US$17 al mes. Si no, cancelas sin compromiso.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FFFFFF">
-<title>GLAP DS Acompañamiento</title>
-<link rel="icon" type="image/webp" href="/assets/logo-icon.webp">
+<link rel="icon" type="image/webp" href="img/logo-icon.webp">
 
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TNLBBT5G');</script>
-
+<!-- Digistore24 1-click upsell: reescreve os links answer/yes e answer/no com o session id -->
 <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
 <script>digistoreUpsell()</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-  /* A página inteira é uma tela do GelatinApp: topo do app, conversa do Dr. Mark e barra de abas.
-     Cores e medidas do app (globals.css e local-club-chat.module.css do Jello). */
   :root{
-    --paper:#FDFBFA; --surface:#FFFFFF; --side:#F2E6E4;
-    --text:#2D1B1B; --vinho:#742244; --vinho-2:#501B33; --quieto:#6F5D62; --muted:#9B8B8A;
-    --linha:#ECDEE0; --pilula:#FFF4F4; --pilula-borda:#EAD1D7; --cartao:#F6E4E3;
-    --rose:#E84070; --action:#F43252; --accent:#C22D60;
-    --feito:#327056; --feito-bg:#EAF4EE; --feito-borda:#C4E2D0;
-    --amber:#F5A623; --bubble-borda:#F2CFDB; --dr-nome:#3B1326; --dr-status:#8C5A6D; --online:#2F9E6B;
-    --grad-cta:linear-gradient(135deg,#E8634A 0%,#E84070 100%);
-    --grad-hero:linear-gradient(135deg,#F5A623 0%,#E84070 60%,#C22D60 100%);
-    --grad-dr:linear-gradient(140deg,#FFC2D6,#A81F53);
-    --serif:Georgia,'Times New Roman',serif;
-    --frame-w:430px; --tabs-h:62px; --ribbon-h:46px;
+    --rose:#EA4760;
+    --rose-deep:#C92F51;
+    --coral:#F0644D;
+    --peach:#FFF0E7;
+    --cream:#FFF9F5;
+    --surface:#FFFFFF;
+    --text:#281719;
+    --body:#655556;
+    --muted:#88797A;
+    --border:#EEDBD3;
+    --green:#1B7847;
+    --green-bg:#E5F6EC;
+    --amber:#A65F10;
+    --amber-bg:#FFF1D8;
+    --grad:linear-gradient(135deg,#F0644D 0%,#EA4760 54%,#C92F51 100%);
+    --grad-soft:linear-gradient(145deg,#FFF3EA 0%,#FFE9ED 100%);
+    --shadow-sm:0 3px 14px rgba(58,27,28,.08);
+    --shadow-md:0 18px 48px rgba(82,38,38,.14);
+    --shadow-cta:0 12px 28px rgba(234,71,96,.30);
+    --ease:cubic-bezier(.22,1,.36,1);
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;background:var(--paper)}
-  body{font-family:'Nunito',ui-rounded,system-ui,sans-serif;background:var(--paper);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;
-    max-width:var(--frame-w);margin:0 auto;min-height:100vh;min-height:100dvh;overflow-x:hidden;
-    padding-bottom:calc(var(--tabs-h) + var(--ribbon-h) + env(safe-area-inset-bottom))}
-  @media(min-width:480px){
-    html{background:var(--side)}
-    body{box-shadow:0 0 60px rgba(80,27,51,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Nunito',ui-rounded,system-ui,-apple-system,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 92% 4%,rgba(240,100,77,.09),transparent 28rem),
+      radial-gradient(circle at 5% 33%,rgba(234,71,96,.06),transparent 26rem),
+      var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
-  img{max-width:100%;height:auto;display:block}
   a{color:inherit}
-  button{font-family:inherit}
-  :focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+  img{display:block;max-width:100%;height:auto}
+  button,a{-webkit-tap-highlight-color:transparent}
+  .container{width:min(760px,calc(100% - 40px));margin-inline:auto}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
 
-  /* ══ TOPO DO APP ══ */
-  .app-top{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--linha);padding-top:env(safe-area-inset-top)}
-  .app-top-row{display:flex;align-items:center;gap:10px;min-height:58px;padding:0 15px}
-  .brand{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none}
-  .brand svg{flex:0 0 30px;width:30px;height:30px}
-  .brand-t{line-height:1}
-  .brand-t b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;letter-spacing:-.06em;color:var(--vinho-2)}
-  .brand-t small{display:block;margin-top:4px;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--quieto)}
-  .top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
-  .cubitos{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--pilula-borda);background:var(--pilula);font-size:15px;font-weight:800;color:var(--vinho)}
-  .cubitos svg{width:17px;height:17px}
-  .me{width:36px;height:36px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff}
-  .me svg{width:18px;height:18px}
-  .progress{height:3px;background:transparent}
-  .progress span{display:block;height:100%;width:0%;background:var(--grad-hero);transition:width .1s linear}
-
-  .alertbar{display:flex;gap:9px;align-items:center;justify-content:center;background:var(--accent);color:#fff;padding:10px 16px;font-size:13.5px;font-weight:900;letter-spacing:.2px;line-height:1.3;text-align:center}
-  .alertbar svg{flex:0 0 18px;width:18px;height:18px}
-
-  .wrap{padding:18px 16px 28px}
-
-  /* pedido confirmado, como o cartão «feito» do app */
-  .confirm{background:var(--feito-bg);border:1px solid var(--feito-borda);border-radius:18px;padding:12px 14px;margin-bottom:22px}
-  .confirm-t{font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--feito);margin-bottom:6px}
-  .confirm-i{display:flex;gap:9px;align-items:center;font-size:14.5px;font-weight:800;color:#24533F;padding:2px 0}
-  .confirm-i span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--feito);color:#fff;font-size:11px;font-weight:900}
-
-  .hero{text-align:center;margin-bottom:18px}
-  .stop{font-size:54px;line-height:1;margin-bottom:6px;animation:pulse 1.6s ease-in-out infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-  h1{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.12;letter-spacing:-.4px;color:var(--vinho-2)}
-  h1 .hi{display:block;font-style:italic;font-weight:400;color:var(--accent)}
-
-  /* ══ CONVERSA DO DR. MARK ══ */
-  .chat{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
-  .contact{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--bubble-borda);border-radius:22px;background:var(--surface);margin-bottom:14px}
-  .dr{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:var(--grad-dr);display:grid;place-items:center;color:#fff;font-size:16px;font-weight:800}
-  .dr i{position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:var(--online);border:2px solid #fff}
-  .contact-n{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.25;color:var(--dr-nome)}
-  .contact-s{font-size:13px;line-height:1.5;color:var(--dr-status)}
-  .chat-day{align-self:center;font-size:11.5px;font-weight:800;color:var(--muted);background:#F3EBE9;border-radius:999px;padding:3px 11px;margin:4px 0 0}
-  .msg{display:flex;align-items:flex-start;gap:8px}
-  .msg .av{flex:none;width:34px;height:34px;border-radius:50%;visibility:hidden}
-  .msg .av.foto{visibility:visible;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 1px var(--bubble-borda),0 3px 8px rgba(80,27,51,.15)}
-  .msg .av.foto img{width:100%;height:100%;object-fit:cover}
-  .bub{max-width:86%;padding:10px 14px;border:1px solid var(--bubble-borda);border-radius:18px 18px 18px 6px;background:var(--surface);font-size:16px;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
-  .bub strong{color:var(--accent);font-weight:900}
-  .bub.typing{display:inline-flex;gap:4px;padding:14px 15px}
-  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tdot 1s infinite}
-  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-  @keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-  .chat-time{font-size:11px;color:var(--muted);padding-left:46px}
-  body.js-chat .chat .msg,body.js-chat .chat .chat-time{display:none}
-  body.js-chat .chat .msg.show{display:flex;animation:bin .3s ease}
-  body.js-chat .chat .chat-time.show{display:block}
-  @keyframes bin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-  body.js-chat .chat-gated:not(.chat-open){display:none}
-  body.js-chat .chat-gated.chat-open{animation:gateIn .55s cubic-bezier(.16,1,.3,1)}
-  @keyframes gateIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-
-  /* ══ PREÇO ══ */
-  .sec-t{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--vinho);margin:22px 0 10px;text-align:center}
-  .pdrop{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .pd{background:var(--surface);border:1px solid var(--linha);border-radius:18px;padding:13px 8px;text-align:center}
-  .pd .k{font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--quieto);margin-bottom:2px}
-  .pd .v{position:relative;display:inline-block;font-size:38px;font-weight:900;line-height:1.1;color:var(--muted)}
-  .pd .v::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:4px;background:var(--action);border-radius:4px;transform:rotate(-8deg)}
-  .pd .s{font-size:12.5px;color:var(--quieto);font-weight:700;line-height:1.3;margin-top:4px}
-  .pd.win{border:2px solid var(--feito-borda);background:var(--feito-bg)}
-  .pd.win .k,.pd.win .v{color:var(--feito)}
-  .pd.win .v::after{display:none}
-
-  .pricebox{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--linha);border-radius:24px;padding:24px 16px 20px;margin-top:10px;text-align:center;box-shadow:0 14px 34px rgba(80,27,51,.08)}
-  .pricebox::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--grad-hero)}
-  .now-label{font-size:12.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--quieto)}
-  .now{font-size:70px;font-weight:900;line-height:1;letter-spacing:-3px;margin-top:6px;background:var(--grad-cta);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .once{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--vinho-2);margin-top:8px}
-  .never{font-size:15.5px;color:var(--quieto);margin-top:6px}
-  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;position:relative}
-  .steps::before{content:"";position:absolute;top:14px;left:17%;right:17%;border-top:2px dashed #E6CFCF}
-  .steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
-  .steps .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pilula);border:2px solid var(--pilula-borda);font-size:13px;font-weight:900;color:var(--vinho)}
-  .steps li:first-child .dot{background:var(--grad-cta);border-color:transparent;color:#fff}
-  .steps .when{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .steps .amt{font-size:16px;font-weight:900;line-height:1.2}
-  .steps .amt small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
-  .steps li:first-child .amt{color:var(--accent)}
-  .delivery{display:block;text-align:center;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:var(--pilula);border:1px solid var(--pilula-borda);font-size:14.5px;font-weight:700;color:var(--quieto)}
-  .delivery b{color:var(--vinho-2)}
-
-  /* ══ CTA ══ */
-  .cta{margin:22px 0 4px;text-align:center}
-  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:12px}
-  .chips span{font-size:13px;font-weight:800;background:var(--pilula);border:1px solid var(--pilula-borda);color:var(--vinho);padding:6px 12px;border-radius:999px}
-  .arrows{font-size:24px;line-height:1;margin-bottom:8px;color:var(--rose);letter-spacing:20px;padding-left:20px}
-  .btn{display:block;width:100%;background:var(--grad-cta);color:#fff;font-weight:900;font-size:19px;line-height:1.25;padding:19px 16px;border-radius:999px;border:0;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #B52A54,0 14px 30px rgba(232,64,112,.32);transition:transform .12s ease, box-shadow .12s ease;animation:glow 1.8s ease-in-out infinite}
-  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #B52A54}
-  @keyframes glow{0%,100%{box-shadow:0 5px 0 #B52A54,0 14px 30px rgba(232,64,112,.32)}50%{box-shadow:0 5px 0 #B52A54,0 14px 30px rgba(232,64,112,.32),0 0 0 8px rgba(232,64,112,.12)}}
-  .btn-note{font-size:14.5px;color:var(--text);font-weight:800;margin-top:14px;line-height:1.45}
-  .btn-sub{font-size:13.5px;color:var(--quieto);margin-top:6px}
-  .cards{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0 4px}
-  .cards span{font-size:11px;font-weight:900;letter-spacing:.6px;background:var(--surface);border:1px solid var(--linha);color:var(--vinho-2);padding:6px 10px;border-radius:8px}
-  .decline{display:block;margin-top:20px;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;line-height:1.4}
-
-  /* ══ GARANTIA ══ */
-  .guar{background:var(--cartao);border:1px solid #EBD3D2;border-radius:22px;padding:22px 18px;margin:26px 0 6px;text-align:center}
-  .seal{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#FFE3A6 0%,var(--amber) 55%,#C97F0E 100%);border:4px solid #FFF1D2;color:#4A2A00;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(201,127,14,.28)}
-  .seal .n{font-size:32px;font-weight:900;line-height:1}
-  .seal .t{font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
-  .guar h4{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--vinho-2);margin-bottom:8px}
-  .guar p{font-size:15.5px;color:var(--quieto);line-height:1.45;margin-bottom:6px}
-  .guar .en{font-size:12.5px;color:var(--muted);font-weight:700}
-
-  .foot{text-align:center;padding:22px 18px 18px;color:var(--muted);border-top:1px solid var(--linha)}
-  .foot .sup{font-size:13.5px;color:var(--quieto);margin-bottom:10px}
-  .foot .links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:12px}
-  .foot .links a{font-size:13px;font-weight:700;color:var(--vinho)}
-  .foot .disclaimer{font-size:12px;line-height:1.6;margin:0 auto 8px}
-
-  /* ══ TARJA + BARRA DE ABAS (fixas) ══ */
-  .bottom{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:var(--frame-w);z-index:50}
-  .ribbon{display:flex;align-items:center;width:100%;height:var(--ribbon-h);background:var(--vinho-2);color:#fff;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:height .3s ease, opacity .3s ease;overflow:hidden}
-  .ribbon.off{height:0;opacity:0;pointer-events:none}
-  .ribbon .arrow{flex:0 0 46px;height:100%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;background:var(--rose);animation:bob 1.1s ease-in-out infinite}
-  .ribbon .track-wrap{flex:1;overflow:hidden;height:100%;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .ribbon .track{display:flex;white-space:nowrap;animation:marquee 14s linear infinite}
-  .ribbon .track span{font-size:13.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding-right:34px}
-  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
-  .tabs{display:grid;grid-template-columns:repeat(4,1fr);height:calc(var(--tabs-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--linha)}
-  .tabs span{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--muted)}
-  .tabs svg{width:22px;height:22px}
-  .tabs .on{color:var(--rose);font-weight:800}
-  .tabs .on::before{content:"";position:absolute;top:-1px;width:44px;height:3px;border-radius:0 0 3px 3px;background:var(--action)}
-
-  @media(max-width:360px){
-    .wrap{padding-inline:13px}
-    h1{font-size:27px}
-    .bub{font-size:15.5px}
-    .btn{font-size:17px}
-    .brand-t small{display:none}
+  /* ── Topbar ── */
+  .topbar{
+    min-height:68px;display:flex;align-items:center;justify-content:center;
+    position:sticky;top:0;z-index:90;
+    background:rgba(255,249,245,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
   }
-  @media(prefers-reduced-motion:reduce){
-    *{transition:none!important;animation:none!important}
-    .ribbon .track{justify-content:center;width:100%;white-space:normal}
-    .ribbon .track span + span{display:none}
-    .ribbon .track span{white-space:normal;padding-right:0;font-size:12px;line-height:1.2;text-align:center}
-    .ribbon .track-wrap{-webkit-mask-image:none;mask-image:none}
+  .topbar .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;text-decoration:none}
+  .topbar .brand img{width:30px;height:30px}
+
+  /* ── Hero ── */
+  .hero{padding:52px 0 40px;text-align:center}
+  .hero .mascot{width:120px;height:120px;margin:0 auto 20px;filter:drop-shadow(0 8px 24px rgba(234,71,96,.18))}
+  .hero .eyebrow{
+    display:inline-block;padding:6px 16px;border-radius:999px;
+    background:var(--amber-bg);color:var(--amber);
+    font-size:13px;font-weight:800;letter-spacing:.02em;
+    margin-bottom:16px;
   }
+  .hero h1{font-size:clamp(28px,5.5vw,42px);font-weight:900;line-height:1.15;margin-bottom:12px}
+  .hero h1 span{color:var(--rose)}
+  .hero .sub{font-size:clamp(16px,2.6vw,19px);color:var(--body);max-width:520px;margin:0 auto 32px}
+
+  /* ── Offer card ── */
+  .offer-card{
+    background:var(--surface);
+    border:2px solid var(--border);
+    border-radius:24px;
+    padding:40px 32px;
+    box-shadow:var(--shadow-md);
+    text-align:center;
+    margin-bottom:40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .offer-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:5px;
+    background:var(--grad);
+  }
+  .offer-card .price-row{
+    display:flex;align-items:baseline;justify-content:center;gap:8px;
+    margin:16px 0 6px;
+  }
+  .offer-card .price-big{font-size:56px;font-weight:900;color:var(--rose);line-height:1}
+  .offer-card .price-big sup{font-size:24px;vertical-align:super;margin-right:2px}
+  .offer-card .price-period{font-size:18px;font-weight:700;color:var(--body)}
+  .offer-card .trial-label{
+    display:inline-block;padding:6px 18px;border-radius:999px;
+    background:var(--green-bg);color:var(--green);
+    font-size:14px;font-weight:800;
+    margin-bottom:20px;
+  }
+  .offer-card .then{
+    font-size:15px;color:var(--muted);margin-bottom:24px;
+  }
+  .offer-card .then strong{color:var(--body);font-weight:700}
+
+  /* ── CTA ── */
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:17px 40px;border-radius:999px;
+    background:var(--grad);color:#fff;
+    font:800 17px/1.3 'Nunito',sans-serif;
+    text-decoration:none;
+    box-shadow:var(--shadow-cta);
+    transition:transform .22s var(--ease),box-shadow .22s var(--ease);
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(234,71,96,.36)}
+
+  /* ── Steps ── */
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin:40px 0;
+  }
+  .step{
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    padding:24px 16px;text-align:center;
+  }
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--peach);color:var(--rose);
+    font-size:15px;font-weight:900;margin-bottom:10px;
+  }
+  .step h3{font-size:15px;font-weight:800;margin-bottom:4px}
+  .step p{font-size:13px;color:var(--muted);line-height:1.4}
+  @media(max-width:580px){
+    .steps{grid-template-columns:1fr}
+  }
+
+  /* ── Benefits ── */
+  .benefits{margin:32px 0;text-align:left}
+  .benefits h2{text-align:center;font-size:clamp(22px,4vw,28px);font-weight:900;margin-bottom:20px}
+  .benefits ul{list-style:none;max-width:480px;margin:0 auto}
+  .benefits li{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:10px 0;font-size:16px;color:var(--body);
+  }
+  .benefits li svg{flex-shrink:0;width:22px;height:22px;color:var(--green);margin-top:2px}
+
+  /* ── Guarantee ── */
+  .guarantee{
+    background:var(--green-bg);border-radius:16px;
+    padding:28px 24px;text-align:center;margin:32px 0;
+  }
+  .guarantee svg{width:36px;height:36px;color:var(--green);margin-bottom:8px}
+  .guarantee h3{font-size:18px;font-weight:800;margin-bottom:6px}
+  .guarantee p{font-size:15px;color:var(--body);max-width:500px;margin:0 auto}
+
+  /* ── FAQ ── */
+  .faq{margin:40px 0}
+  .faq h2{text-align:center;font-size:clamp(22px,4vw,28px);font-weight:900;margin-bottom:20px}
+  .faq details{
+    border:1px solid var(--border);border-radius:14px;
+    padding:0;margin-bottom:10px;overflow:hidden;
+    background:var(--surface);
+  }
+  .faq summary{
+    font-weight:700;font-size:16px;padding:16px 20px;cursor:pointer;
+    list-style:none;display:flex;align-items:center;justify-content:space-between;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:'+';font-size:22px;font-weight:400;color:var(--rose);
+    transition:transform .2s;
+  }
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{padding:0 20px 16px;font-size:15px;color:var(--body);line-height:1.6}
+
+  /* ── Final CTA ── */
+  .final{
+    text-align:center;padding:40px 0 24px;
+  }
+  .final p{font-size:15px;color:var(--muted);margin-top:12px}
+  .purchase-price,.final .purchase-price{margin-top:10px;color:var(--body);font-size:15px;font-weight:700;text-align:center}
+  .decline{display:block;margin-top:16px;font-size:15px;color:var(--muted);text-decoration:underline;text-align:center}
+
+  /* ── Footer ── */
+  footer{
+    padding:32px 0;text-align:center;border-top:1px solid var(--border);
+    margin-top:32px;
+  }
+  footer p{font-size:12px;color:var(--muted);line-height:1.6;max-width:600px;margin:0 auto 8px}
+  footer a{text-decoration:underline}
+  .footer-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .footer-links a{font-size:13px;color:var(--body);font-weight:600}
 </style>
-
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xg0blz4d7p");
-</script>
-
 </head>
 <body>
 
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNLBBT5G"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav class="topbar">
+  <a class="brand" href="/up-gelatino/">
+    <img src="img/gelatino.png" alt="" width="30" height="30">
+    Gelatino
+  </a>
+</nav>
 
-<header class="app-top">
-  <div class="app-top-row">
-    <span class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9.5v13L16 29 4 22.5v-13Z" fill="#F07A98"/><path d="M16 3 28 9.5 16 16 4 9.5Z" fill="#FFB3C5"/><path d="M16 16v13L4 22.5v-13Z" fill="#E84070"/><path d="M16 16 28 9.5v13L16 29Z" fill="#C22D60"/><ellipse cx="12" cy="8.6" rx="3.2" ry="1.2" fill="#fff" opacity=".7"/></svg>
-      <span class="brand-t"><b>Gelatin App</b><small>Tu método diario</small></span>
-    </span>
-    <div class="top-right" aria-hidden="true">
-      <span class="cubitos"><svg viewBox="0 0 20 20"><path d="M10 1.5l7.5 4.2v8.6L10 18.5l-7.5-4.2V5.7z" fill="#ff8db3"/><path d="M10 10l7.5-4.3v8.6L10 18.5z" fill="#c8285f"/><path d="M10 10L2.5 5.7v8.6l7.5 4.2z" fill="#ec4f86"/><path d="M10 1.5l7.5 4.2L10 10 2.5 5.7z" fill="#ffc2d6"/></svg>90</span>
-      <span class="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg></span>
+<main>
+  <section class="hero">
+    <div class="container">
+      <img class="mascot reveal" src="img/gelatino.png" alt="Gelatino" width="120" height="120">
+      <span class="eyebrow reveal">Oferta especial</span>
+      <h1 class="reveal">¿No quieres comprometerte<br>con una suscripción?<br><span>Está bien.</span></h1>
+      <p class="sub reveal">Prueba Gelatino durante 14 días por solo US$1. Si te gusta, continúas. Si no, cancelas y no se cobra nada más.</p>
     </div>
-  </div>
-  <div class="progress"><span id="progressFill"></span></div>
-</header>
-
-<div class="alertbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20Z" stroke-linejoin="round"/><path d="M12 10v4m0 3v.5" stroke-linecap="round"/></svg>No cierres ni actualices esta página: puede causar errores en tu compra</div>
-
-<main class="wrap">
-
-  <div class="contact">
-    <span class="dr" aria-hidden="true">Dr.<i></i></span>
-    <div><p class="contact-n">Dr. Mark</p><p class="contact-s">En línea · quiere hablar contigo</p></div>
-  </div>
-
-  <div class="confirm">
-    <p class="confirm-t">Tu pedido principal ya está asegurado</p>
-    <p class="confirm-i"><span>✓</span> GelatinApp — CONFIRMADO</p>
-  </div>
-
-  <div class="hero">
-    <div class="stop" role="img" aria-label="Espera">✋</div>
-    <h1>Espera… <span class="hi">¿y si lo pruebas primero?</span></h1>
-  </div>
-
-  <section class="chat" data-chat aria-label="Mensaje del Dr. Mark">
-    <span class="chat-day">Hoy</span>
-    <div class="msg"><span class="av foto" aria-hidden="true"><img src="/assets/dr-mark.webp" alt="" width="34" height="34"></span><p class="bub">Te entiendo. Pagar una suscripción antes de empezar puede dar un poco de miedo.</p></div>
-    <div class="msg"><span class="av" aria-hidden="true"></span><p class="bub">Por eso, <strong>solo en esta página</strong>, puedes tener tu primer mes de acceso directo a mí por <strong>US$ 1</strong>. Después, US$ 17 al mes.</p></div>
-    <div class="msg"><span class="av" aria-hidden="true"></span><p class="bub">Y sí, <strong>cancelas cuando quieras.</strong></p></div>
-    <div class="msg"><span class="av" aria-hidden="true"></span><p class="bub">Así me tendrás cerca en tus primeras semanas, que son las que lo deciden todo, y tú decides si continúas.</p></div>
-    <p class="chat-time">Ahora</p>
   </section>
 
-  <p class="sec-t chat-gated">Tu oferta de hoy</p>
-  <div class="pdrop chat-gated">
-    <div class="pd"><p class="k">Precio normal</p><p class="v">$17</p><p class="s">al mes</p></div>
-    <div class="pd win"><p class="k">Tu primer mes</p><p class="v">$1</p><p class="s">solo en esta página</p></div>
-  </div>
+  <section>
+    <div class="container">
+      <div class="offer-card reveal">
+        <span class="trial-label">14 días de prueba</span>
+        <div class="price-row">
+          <span class="price-big"><sup>US$</sup>1</span>
+        </div>
+        <p class="then">Después de 14 días: <strong>US$17 / mes</strong>. Cancelas cuando quieras.</p>
+        <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light&payplan=1609959" aria-describedby="price-trial">
+          Comprar prueba por US$ 1
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <p class="purchase-price" id="price-trial">US$ 1 hoy por 14 días. Después, US$ 17 al mes automáticamente si no cancelas.</p>
+        <a class="decline" href="https://www.checkout-ds24.com/answer/no">No, gracias.</a>
+      </div>
+    </div>
+  </section>
 
-  <div class="pricebox chat-gated">
-    <p class="now-label">Hoy pagas</p>
-    <p class="now">$1</p>
-    <p class="once">Tu primer mes completo.</p>
-    <p class="never">Después, US$ 17 cada 30 días. Cancelas cuando quieras.</p>
-    <ol class="steps" aria-label="Cómo se cobra">
-      <li><span class="dot">1</span><span class="when">Hoy</span><span class="amt">US$ 1</span></li>
-      <li><span class="dot">2</span><span class="when">Día 30</span><span class="amt">US$ 17</span></li>
-      <li><span class="dot">3</span><span class="when">Después</span><span class="amt">US$ 17<small>cada 30 días</small></span></li>
-    </ol>
-  </div>
-  <p class="delivery chat-gated">📱 Se activa al instante dentro de tu <b>GelatinApp</b>.</p>
+  <section>
+    <div class="container">
+      <div class="steps reveal">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Activa la prueba</h3>
+          <p>Solo US$1. Se activa directo en tu app.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Usa Gelatino 14 días</h3>
+          <p>Texto, foto, audio. Recetas adaptadas. Todo incluido.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Tú decides</h3>
+          <p>¿Te gusta? Sigue por US$17/mes. ¿No? Cancelas desde tu cuenta de Digistore24.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="cta chat-gated" id="cta">
-    <div class="chips"><span>⏳ Solo en esta página</span><span>🔓 Cancelas cuando quieras</span></div>
-    <div class="arrows" aria-hidden="true">⬇⬇⬇</div>
+  <section>
+    <div class="container">
+      <div class="benefits reveal">
+        <h2>Qué incluye tu prueba</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Respuestas por texto, foto y audio cada día</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Recetas adaptadas a lo que tengas en casa</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Gelatino te explica cada paso del protocolo</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Historial de conversaciones guardado</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+            <span>Acceso completo — igual que la suscripción mensual</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <a class="btn smartplayer-scroll-event" href="https://www.checkout-ds24.com/answer/yes?template=light&payplan=1609959">Sí, quiero mi primer mes por US$ 1</a>
-    <p class="btn-note">Hoy se cobra US$ 1. Después de 30 días, US$ 17, y luego cada 30 días. Cancela cuando quieras.</p>
-    <p class="btn-sub">Un solo clic. No vuelves a poner tu tarjeta.</p>
-    <div class="cards" aria-label="Métodos de pago"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>DISCOVER</span></div>
+  <section>
+    <div class="container">
+      <div class="guarantee reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+        <h3>Garantía de devolución de 60 días, sin preguntas.</h3>
+        <p lang="en">60 day money back guarantee, no questions asked</p>
+        <p>Si cancelas la prueba en tu cuenta de Digistore24 durante los primeros 14 días, no tendrás cargos adicionales.</p>
+      </div>
+    </div>
+  </section>
 
-    <a class="decline" href="https://www.digistore24.com/answer/no">No, gracias.</a>
-  </div>
+  <section>
+    <div class="container">
+      <div class="faq reveal">
+        <h2>Preguntas</h2>
+        <details>
+          <summary>¿Qué pasa después de los 14 días?</summary>
+          <p>Si no cancelas, tu prueba se convierte automáticamente en suscripción mensual de US$17. Puedes cancelar en cualquier momento desde tu cuenta de Digistore24 o escribiendo a nuestro soporte.</p>
+        </details>
+        <details>
+          <summary>¿Recibo lo mismo que con la suscripción completa?</summary>
+          <p>Sí. Durante la prueba tienes acceso a las mismas funciones: texto, foto, audio, recetas adaptadas e historial de conversaciones.</p>
+        </details>
+        <details>
+          <summary>¿Cómo cancelo si no me convence?</summary>
+          <p>Desde tu cuenta de Digistore24 o escribiendo a nuestro soporte. Si cancelas dentro de los 14 días, no se te cobra nada más después del US$1 inicial.</p>
+        </details>
+        <details>
+          <summary>¿Necesito comprar Gelatin App otra vez?</summary>
+          <p>No. Gelatino funciona dentro de Gelatin App. La prueba activa las conversaciones con Gelatino; no vuelve a cobrar el protocolo que ya adquiriste.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 
-  <div class="guar chat-gated">
-    <div class="seal" aria-hidden="true"><span class="n">60</span><span class="t">días</span></div>
-    <h4>60 días de garantía</h4>
-    <p>Si no te convence, cancelas en tu cuenta de Digistore24 antes del día 30 y no se cobra nada más después del US$ 1.</p>
-    <p>Y si decides continuar, tienes 60 días de garantía de devolución, sin preguntas.</p>
-    <p class="en" lang="en">60 day money back guarantee, no questions asked</p>
-  </div>
-
+  <section class="final">
+    <div class="container reveal">
+      <a class="cta" href="https://www.checkout-ds24.com/answer/yes?template=light&payplan=1609959" aria-describedby="price-final">
+        Comprar prueba por US$ 1
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <p class="purchase-price" id="price-final">US$ 1 hoy por 14 días. Después, US$ 17 al mes automáticamente si no cancelas.</p>
+      <a class="decline" href="https://www.checkout-ds24.com/answer/no">No, gracias.</a>
+    </div>
+  </section>
 </main>
 
-<footer class="foot">
-  <p class="sup">¿Necesitas ayuda? Escríbenos a <a href="mailto:support.gelatinapp@gmail.com">support.gelatinapp@gmail.com</a>.</p>
-  <div class="links">
-    <a href="/up-gelatino/reembolso/">Reembolso</a>
-    <a href="/up-gelatino/terminos/">Términos y Condiciones</a>
-    <a href="/up-gelatino/privacidad/">Política de Privacidad</a>
+<footer>
+  <div class="container">
+    <p class="support">¿Necesitas ayuda? Escríbenos a <a href="mailto:support.gelatinapp@gmail.com">support.gelatinapp@gmail.com</a>.</p>
+    <div class="footer-links">
+      <a href="/up-gelatino/reembolso/">Reembolso</a>
+      <a href="/up-gelatino/terminos/">Términos y Condiciones</a>
+      <a href="/up-gelatino/privacidad/">Política de Privacidad</a>
+    </div>
+    <p>Gelatino es una funcionalidad de inteligencia artificial integrada en Gelatin App. No reemplaza la atención de un profesional de salud. Los resultados dependen de cada persona y no se garantizan resultados específicos. Consulta a un profesional calificado antes de modificar tu alimentación, ejercicio o tratamiento.</p>
+    <p>La suscripción se renueva automáticamente tras el período de prueba. Puedes cancelar en cualquier momento desde tu cuenta de Digistore24 o escribiendo a nuestro soporte. Los correos electrónicos de acceso y soporte pueden tardar unos minutos.</p>
+    <p>&copy; 2026 Gelatino. Todos los derechos reservados.</p>
   </div>
-  <p class="disclaimer">El chat del Dr. Mark dentro de GelatinApp es una funcionalidad de inteligencia artificial. No reemplaza la atención de un profesional de salud. Los resultados dependen de cada persona.</p>
-  <p class="disclaimer">La suscripción se renueva automáticamente cada 30 días después del primer mes. Puedes cancelar en cualquier momento desde tu cuenta de Digistore24 o escribiendo a nuestro soporte.</p>
 </footer>
-
-<div class="bottom">
-  <button type="button" class="ribbon" id="ribbon" aria-label="Sigue bajando">
-    <span class="arrow" aria-hidden="true">↓</span>
-    <span class="track-wrap" aria-hidden="true"><span class="track"><span>Sigue bajando ↓ · Solo en esta página ↓ · No cierres esta página ↓</span><span>Sigue bajando ↓ · Solo en esta página ↓ · No cierres esta página ↓</span></span></span>
-  </button>
-  <nav class="tabs" aria-hidden="true">
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11 12 4l8 7v9H4Z" stroke-linejoin="round"/><path d="M10 20v-5h4v5"/></svg>Hoy</span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18 18 6m-8 0h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>Progreso</span>
-    <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4c4.4 0 8 3.1 8 7s-3.6 7-8 7c-1 0-2-.2-2.9-.5L5 19l1.2-3.4C4.8 14.4 4 12.8 4 11c0-3.9 3.6-7 8-7Z" stroke-linejoin="round"/></svg>Dr. Mark</span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16"/></svg>Protocolos</span>
-  </nav>
-</div>
 
 <script>
 (function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hasIO = 'IntersectionObserver' in window;
-
-  /* Conversa: cada balão do Dr. Mark chega depois do "digitando…";
-     o resto da página abre depois do último */
-  var chat = document.querySelector('[data-chat]');
-  if (chat && !reduce && hasIO){
-    document.body.classList.add('js-chat');
-    var openGates = function(){
-      var t = chat.querySelector('.chat-time');
-      if (t) t.classList.add('show');
-      var gates = document.querySelectorAll('.chat-gated');
-      for (var i = 0; i < gates.length; i++){
-        (function(el, d){ setTimeout(function(){ el.classList.add('chat-open'); }, d); })(gates[i], i * 140);
-      }
-    };
-    var msgs = chat.querySelectorAll('.msg');
-    var idx = 0;
-    var next = function(){
-      if (idx >= msgs.length){ openGates(); return; }
-      var m = msgs[idx];
-      var typing = document.createElement('div');
-      typing.className = 'msg show';
-      typing.innerHTML = (idx === 0 ? '<span class="av foto" aria-hidden="true"><img src="/assets/dr-mark.webp" alt="" width="34" height="34"></span>' : '<span class="av" aria-hidden="true"></span>') + '<p class="bub typing"><i></i><i></i><i></i></p>';
-      chat.insertBefore(typing, m);
-      setTimeout(function(){
-        if (typing.parentNode) typing.parentNode.removeChild(typing);
-        m.classList.add('show');
-        idx++;
-        setTimeout(next, 280);
-      }, 650);
-    };
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting){ io.disconnect(); setTimeout(next, 300); } });
-    }, {threshold:0.2});
-    io.observe(chat);
-  }
-
-  /* Barra de progresso, embaixo do topo do app */
-  var fill = document.getElementById('progressFill');
-  var onScroll = function(){
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    fill.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
-  };
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
-
-  /* Tarja: some quando o botão aparece; toque leva até ele */
-  var ribbon = document.getElementById('ribbon');
-  var cta = document.getElementById('cta');
-  ribbon.addEventListener('click', function(){ cta.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); });
-  if (hasIO){
-    new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) ribbon.classList.add('off'); });
-    }, {threshold:0.3}).observe(document.querySelector('#cta .btn'));
-  }
+  const io=new IntersectionObserver(function(ee){
+    ee.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})
 })();
 </script>
-
-<script>
-  window.pixelId = "6a2dc2d082a16462e33bd463";
-  var a = document.createElement("script");
-  a.setAttribute("async", "");
-  a.setAttribute("defer", "");
-  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
-  document.head.appendChild(a);
-</script>
-<script
-  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
-  data-utmify-prevent-xcod-sck
-  data-utmify-prevent-subids
-  async
-  defer
-></script>
 </body>
 </html>
